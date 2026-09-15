@@ -1,0 +1,1290 @@
+{
+  "generated_at": "2026-09-15T09:45:18.438128",
+  "analysis_date": "2026-09-15",
+  "engine": {
+    "name": "rules",
+    "model": null,
+    "notes": []
+  },
+  "document": {
+    "filename": "tallyworks_series_a.pdf",
+    "file_type": "pdf",
+    "sha256": "75805ef47ecabde372a33193a12f5d75d99f2361c895686591cdb1cc122aa8c9",
+    "slide_count": 10,
+    "text_slide_count": 10,
+    "image_only_slides": [],
+    "ocr_slides": [],
+    "extraction_warnings": []
+  },
+  "company": {
+    "name": {
+      "value": "Tallyworks",
+      "slides": [
+        1
+      ],
+      "excerpt": "Tallyworks"
+    },
+    "sector": {
+      "value": "Food / Agriculture",
+      "slides": [
+        1,
+        2,
+        7
+      ],
+      "excerpt": "(keyword inference)"
+    },
+    "stage": {
+      "value": "Series A",
+      "slides": [
+        1
+      ],
+      "excerpt": "Series A | tallyworks.example"
+    },
+    "raise_amount": {
+      "value": "$12M",
+      "slides": [
+        10
+      ],
+      "excerpt": "Raising $12M Series A to expand into hotel food and beverage operations."
+    },
+    "business_model": {
+      "value": "B2B subscription / recurring",
+      "slides": [
+        4,
+        5,
+        6
+      ],
+      "excerpt": "(inferred from pricing and revenue wording)"
+    }
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "ARR of $2.4M as of June 2026, up from $1.1M in June 2025",
+      "slide": 5,
+      "slides": [
+        5
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "arr",
+      "metric_label": "ARR",
+      "value_text": "$2.4M",
+      "value": 2400000.0,
+      "unit": "usd",
+      "money_value": 2400000.0,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "as of June 2026",
+      "period_basis": "run_rate",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 5,
+          "excerpt": "ARR of $2.4M as of June 2026, up from $1.1M in June 2025",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        },
+        {
+          "slide": 5,
+          "excerpt": "Reconciles with other deck figures (see consistency checks).",
+          "relation": "corroborates",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Please provide a customer-level ARR schedule supporting the $2.4M on slide 5, dated, and separating subscription revenue from pilots, services and one-time fees.",
+      "confidence": "High",
+      "assumptions": [],
+      "classification_basis": "ARR figure stated",
+      "source": "rules",
+      "materiality": 12.5
+    },
+    {
+      "id": "C02",
+      "claim": "48 paying customers under annual subscription contracts as of June 2026",
+      "slide": 5,
+      "slides": [
+        5
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "paying_customers",
+      "metric_label": "Paying customers",
+      "value_text": "48",
+      "value": 48.0,
+      "unit": "count",
+      "money_value": null,
+      "count_value": 48.0,
+      "currency_assumed": false,
+      "time_period": "as of June 2026",
+      "period_basis": "point_in_time",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 5,
+          "excerpt": "48 paying customers under annual subscription contracts as of June 2026",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        },
+        {
+          "slide": 5,
+          "excerpt": "Reconciles with other deck figures (see consistency checks).",
+          "relation": "corroborates",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Of the 48 customers on slide 5, how many are paying today, and what is each one's annual contract value and renewal date?",
+      "confidence": "High",
+      "assumptions": [],
+      "classification_basis": "Customers described as paying",
+      "source": "rules",
+      "materiality": 11.5
+    },
+    {
+      "id": "C03",
+      "claim": "Net revenue retention of 118% over the last 12 months",
+      "slide": 5,
+      "slides": [
+        5
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "revenue_retention",
+      "metric_label": "Revenue retention / renewals",
+      "value_text": "118%",
+      "value": 118.0,
+      "unit": "percent",
+      "money_value": null,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "last 12 months",
+      "period_basis": "period",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 5,
+          "excerpt": "Net revenue retention of 118% over the last 12 months",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Please provide cohort-level gross and net revenue retention and logo churn supporting the 118% on slide 5.",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "Revenue/logo retention or renewals",
+      "source": "rules",
+      "materiality": 8.5
+    },
+    {
+      "id": "C04",
+      "claim": "Gross revenue retention of 93% over the last 12 months",
+      "slide": 5,
+      "slides": [
+        5
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "revenue_retention",
+      "metric_label": "Revenue retention / renewals",
+      "value_text": "93%",
+      "value": 93.0,
+      "unit": "percent",
+      "money_value": null,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "last 12 months",
+      "period_basis": "period",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 5,
+          "excerpt": "Gross revenue retention of 93% over the last 12 months",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Please provide cohort-level gross and net revenue retention and logo churn supporting the 93% on slide 5.",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "Revenue/logo retention or renewals",
+      "source": "rules",
+      "materiality": 8.5
+    },
+    {
+      "id": "C05",
+      "claim": "ARR 2023: $300K",
+      "slide": 6,
+      "slides": [
+        6
+      ],
+      "slide_title": "ARR History",
+      "in_notes": false,
+      "metric": "arr",
+      "metric_label": "ARR",
+      "value_text": "$300K",
+      "value": 300000.0,
+      "unit": "usd",
+      "money_value": 300000.0,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "2023",
+      "period_basis": "run_rate",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 6,
+          "excerpt": "ARR 2023: $300K",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Please provide a customer-level ARR schedule supporting the $300K on slide 6, dated, and separating subscription revenue from pilots, services and one-time fees.",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "ARR figure stated",
+      "source": "rules",
+      "materiality": 9.0
+    },
+    {
+      "id": "C06",
+      "claim": "ARR 2024: $700K",
+      "slide": 6,
+      "slides": [
+        6
+      ],
+      "slide_title": "ARR History",
+      "in_notes": false,
+      "metric": "arr",
+      "metric_label": "ARR",
+      "value_text": "$700K",
+      "value": 700000.0,
+      "unit": "usd",
+      "money_value": 700000.0,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "2024",
+      "period_basis": "run_rate",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 6,
+          "excerpt": "ARR 2024: $700K",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Please provide a customer-level ARR schedule supporting the $700K on slide 6, dated, and separating subscription revenue from pilots, services and one-time fees.",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "ARR figure stated",
+      "source": "rules",
+      "materiality": 9.0
+    },
+    {
+      "id": "C07",
+      "claim": "ARR 2025: $1.6M",
+      "slide": 6,
+      "slides": [
+        6
+      ],
+      "slide_title": "ARR History",
+      "in_notes": false,
+      "metric": "arr",
+      "metric_label": "ARR",
+      "value_text": "$1.6M",
+      "value": 1600000.0,
+      "unit": "usd",
+      "money_value": 1600000.0,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "2025",
+      "period_basis": "run_rate",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 6,
+          "excerpt": "ARR 2025: $1.6M",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Please provide a customer-level ARR schedule supporting the $1.6M on slide 6, dated, and separating subscription revenue from pilots, services and one-time fees.",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "ARR figure stated",
+      "source": "rules",
+      "materiality": 9.0
+    },
+    {
+      "id": "C08",
+      "claim": "Customers include Marrow Hospitality Group, Copper Pot Restaurants and Fennel & Rye, all paying subscribers since 2024",
+      "slide": 7,
+      "slides": [
+        7
+      ],
+      "slide_title": "Customers",
+      "in_notes": false,
+      "metric": "paying_customers",
+      "metric_label": "Paying customers",
+      "value_text": "3 named",
+      "value": 3.0,
+      "unit": "count",
+      "money_value": null,
+      "count_value": 3.0,
+      "currency_assumed": false,
+      "time_period": "since 2024",
+      "period_basis": "period",
+      "counterparties": [
+        "Marrow Hospitality Group",
+        "Copper Pot Restaurants",
+        "Fennel & Rye"
+      ],
+      "supporting_evidence": [
+        {
+          "slide": 7,
+          "excerpt": "Customers include Marrow Hospitality Group, Copper Pot Restaurants and Fennel & Rye, all paying subscribers since 2024",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "recurring_paying_customers",
+      "category_label": "Recurring paying customers",
+      "evidence_level": 5,
+      "evidence_level_name": "Strong Commercial Evidence",
+      "paying_demand": "YES",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Recognized vs contracted split"
+      ],
+      "diligence_question": "Of the 3 named customers on slide 7 (Marrow Hospitality Group, Copper Pot Restaurants, Fennel & Rye), how many are paying today, and what is each one's annual contract value and renewal date?",
+      "confidence": "Medium",
+      "assumptions": [
+        "Treated as recurring because the deck describes a subscription model (slide 4); the recurring vs one-time split is NOT DISCLOSED."
+      ],
+      "classification_basis": "Customers described as paying",
+      "source": "rules",
+      "materiality": 11.5
+    },
+    {
+      "id": "C09",
+      "claim": "Win rate of 28% on qualified opportunities",
+      "slide": 8,
+      "slides": [
+        8
+      ],
+      "slide_title": "Go-to-Market",
+      "in_notes": false,
+      "metric": "qualified_pipeline",
+      "metric_label": "Qualified pipeline",
+      "value_text": null,
+      "value": null,
+      "unit": null,
+      "money_value": null,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "as of June 2026 (slide-level)",
+      "period_basis": "point_in_time",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 8,
+          "excerpt": "Win rate of 28% on qualified opportunities",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "qualified_pipeline",
+      "category_label": "Qualified sales pipeline",
+      "evidence_level": 2,
+      "evidence_level_name": "Intent Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "Qualification criteria, stage weighting and historical conversion NOT DISCLOSED.",
+      "missing_information": [
+        "Stage definitions and weighting",
+        "Quantified figure"
+      ],
+      "diligence_question": "How is the qualified pipeline on slide 8 qualified and weighted by stage, and what share of comparable pipeline has historically closed?",
+      "confidence": "Low",
+      "assumptions": [
+        "Period taken from a slide-level date on slide 8."
+      ],
+      "classification_basis": "Qualified pipeline wording",
+      "source": "rules",
+      "materiality": 6.0
+    },
+    {
+      "id": "C10",
+      "claim": "Qualified pipeline of $1.9M across 62 opportunities as of June 2026",
+      "slide": 8,
+      "slides": [
+        8
+      ],
+      "slide_title": "Go-to-Market",
+      "in_notes": false,
+      "metric": "qualified_pipeline",
+      "metric_label": "Qualified pipeline",
+      "value_text": "$1.9M",
+      "value": 1900000.0,
+      "unit": "usd",
+      "money_value": 1900000.0,
+      "count_value": 62.0,
+      "currency_assumed": false,
+      "time_period": "as of June 2026",
+      "period_basis": "point_in_time",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 8,
+          "excerpt": "Qualified pipeline of $1.9M across 62 opportunities as of June 2026",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "qualified_pipeline",
+      "category_label": "Qualified sales pipeline",
+      "evidence_level": 2,
+      "evidence_level_name": "Intent Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "Qualification criteria, stage weighting and historical conversion NOT DISCLOSED.",
+      "missing_information": [
+        "Stage definitions and weighting"
+      ],
+      "diligence_question": "How is the $1.9M pipeline on slide 8 qualified and weighted by stage, and what share of comparable pipeline has historically closed?",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "Qualified pipeline wording",
+      "source": "rules",
+      "materiality": 7.5
+    }
+  ],
+  "supporting_metrics": [
+    {
+      "key": "pricing",
+      "label": "Pricing / ACV",
+      "value_text": "$50K",
+      "value": 50000.0,
+      "slide": 4,
+      "excerpt": "Average contract value of $50,000 per year",
+      "in_notes": false
+    },
+    {
+      "key": "concentration",
+      "label": "Customer concentration",
+      "value_text": "7%",
+      "value": 7.0,
+      "slide": 5,
+      "excerpt": "Largest customer represents 7% of ARR",
+      "in_notes": false
+    },
+    {
+      "key": "concentration",
+      "label": "Customer concentration",
+      "value_text": "17%",
+      "value": 17.0,
+      "slide": 5,
+      "excerpt": "top 3 customers represent 17% of ARR",
+      "in_notes": false
+    },
+    {
+      "key": "channels",
+      "label": "Acquisition channels",
+      "value_text": null,
+      "value": null,
+      "slide": 8,
+      "excerpt": "Inside sales team of 4 account executives",
+      "in_notes": false
+    },
+    {
+      "key": "sales_cycle",
+      "label": "Sales cycle",
+      "value_text": "45 days",
+      "value": 45.0,
+      "slide": 8,
+      "excerpt": "Average sales cycle of 45 days",
+      "in_notes": false
+    },
+    {
+      "key": "conversion_rate",
+      "label": "Conversion rate",
+      "value_text": "28%",
+      "value": 28.0,
+      "slide": 8,
+      "excerpt": "Win rate of 28% on qualified opportunities",
+      "in_notes": false
+    }
+  ],
+  "forecasts": [],
+  "time_series": [
+    {
+      "label": "ARR",
+      "slide": 6,
+      "points": [
+        {
+          "period": "2023",
+          "value": 300000.0,
+          "is_forecast": false,
+          "display": "$300K"
+        },
+        {
+          "period": "2024",
+          "value": 700000.0,
+          "is_forecast": false,
+          "display": "$700K"
+        },
+        {
+          "period": "2025",
+          "value": 1600000.0,
+          "is_forecast": false,
+          "display": "$1.6M"
+        }
+      ],
+      "labeled_forecast": false
+    }
+  ],
+  "customer_evidence": {
+    "customer_counts": [
+      {
+        "label": "Paying customers",
+        "value": 48.0,
+        "period": "as of June 2026",
+        "slide": 5,
+        "excerpt": "48 paying customers under annual subscription contracts as of June 2026",
+        "payment_linked": true
+      }
+    ],
+    "paying_customer_count": 48,
+    "paying_customer_basis": "Stated as paying on slide 5",
+    "named_counterparties": [
+      {
+        "name": "Marrow Hospitality Group",
+        "relationships": [
+          "paying customer"
+        ],
+        "slides": [
+          7
+        ],
+        "conflicting": false
+      },
+      {
+        "name": "Copper Pot Restaurants",
+        "relationships": [
+          "paying customer"
+        ],
+        "slides": [
+          7
+        ],
+        "conflicting": false
+      },
+      {
+        "name": "Fennel & Rye",
+        "relationships": [
+          "paying customer"
+        ],
+        "slides": [
+          7
+        ],
+        "conflicting": false
+      }
+    ],
+    "logo_slides": [],
+    "testimonials": [
+      {
+        "slide": 7,
+        "excerpt": "\"Tallyworks cut our month-end close from nine days to three.\" - CFO, Marrow Hospitality Group",
+        "in_notes": false
+      }
+    ],
+    "concentration": "Largest customer represents 7% of ARR",
+    "concentration_slides": [
+      5
+    ]
+  },
+  "revenue_evidence": {
+    "revenue_claimed": true,
+    "figures": [
+      {
+        "kind": "arr",
+        "value": 2400000.0,
+        "value_text": "$2.4M",
+        "period": "as of June 2026",
+        "period_basis": "run_rate",
+        "slide": 5,
+        "excerpt": "ARR of $2.4M as of June 2026, up from $1.1M in June 2025",
+        "claim_id": "C01"
+      },
+      {
+        "kind": "arr",
+        "value": 300000.0,
+        "value_text": "$300K",
+        "period": "2023",
+        "period_basis": "run_rate",
+        "slide": 6,
+        "excerpt": "ARR 2023: $300K",
+        "claim_id": "C05"
+      },
+      {
+        "kind": "arr",
+        "value": 700000.0,
+        "value_text": "$700K",
+        "period": "2024",
+        "period_basis": "run_rate",
+        "slide": 6,
+        "excerpt": "ARR 2024: $700K",
+        "claim_id": "C06"
+      },
+      {
+        "kind": "arr",
+        "value": 1600000.0,
+        "value_text": "$1.6M",
+        "period": "2025",
+        "period_basis": "run_rate",
+        "slide": 6,
+        "excerpt": "ARR 2025: $1.6M",
+        "claim_id": "C07"
+      }
+    ],
+    "quality_tests": [
+      {
+        "attribute": "Revenue period",
+        "status": "DISCLOSED",
+        "detail": "$2.4M ARR: as of June 2026; $300K ARR: 2023; $700K ARR: 2024",
+        "slides": [
+          5,
+          6
+        ]
+      },
+      {
+        "attribute": "Recognized vs contracted",
+        "status": "DISCLOSED",
+        "detail": "Revenue is described as recognized/invoiced/audited.",
+        "slides": [
+          6
+        ]
+      },
+      {
+        "attribute": "Recurring vs one-time",
+        "status": "DISCLOSED",
+        "detail": "Revenue is described as recurring paying customers.",
+        "slides": [
+          5,
+          6
+        ]
+      },
+      {
+        "attribute": "Paying customer count",
+        "status": "DISCLOSED",
+        "detail": "48 (Stated as paying on slide 5)",
+        "slides": []
+      },
+      {
+        "attribute": "Average contract / customer value",
+        "status": "DISCLOSED",
+        "detail": "Average contract value of $50,000 per year",
+        "slides": [
+          4
+        ]
+      },
+      {
+        "attribute": "Paid pilot vs production revenue",
+        "status": "NOT DISCLOSED",
+        "detail": "The deck does not state how much revenue, if any, comes from pilots.",
+        "slides": []
+      },
+      {
+        "attribute": "Customer concentration",
+        "status": "DISCLOSED",
+        "detail": "Largest customer represents 7% of ARR",
+        "slides": [
+          5
+        ]
+      },
+      {
+        "attribute": "Repeat purchases",
+        "status": "NOT DISCLOSED",
+        "detail": "No repeat-purchase data.",
+        "slides": []
+      },
+      {
+        "attribute": "Renewals / retention",
+        "status": "DISCLOSED",
+        "detail": "118% (S5); 93% (S5)",
+        "slides": [
+          5
+        ]
+      },
+      {
+        "attribute": "Expansion",
+        "status": "DISCLOSED",
+        "detail": "118% (S5)",
+        "slides": [
+          5
+        ]
+      },
+      {
+        "attribute": "Churn",
+        "status": "DISCLOSED",
+        "detail": "93% (S5)",
+        "slides": [
+          5
+        ]
+      },
+      {
+        "attribute": "Growth rate",
+        "status": "DISCLOSED",
+        "detail": "Revenue is reported for at least two periods, so growth can be computed.",
+        "slides": [
+          5
+        ]
+      },
+      {
+        "attribute": "ARR/MRR consistency",
+        "status": "DISCLOSED",
+        "detail": "Reconciles: ARR $2.4M (S5) vs 48 customers (S5) × $50K/yr (S4)",
+        "slides": [
+          4,
+          5
+        ]
+      }
+    ],
+    "reconciliations": [
+      {
+        "description": "ARR $2.4M (S5) vs 48 customers (S5) × $50K/yr (S4)",
+        "claimed": "$2.4M",
+        "implied": "$2.4M",
+        "ratio": 1.0,
+        "status": "CLEAR",
+        "assumptions": [
+          "Each customer pays the annualized price of $50K stated on slide 4",
+          "Reconciliation tolerance ±20% (clear) / ×1.5 (red flag)"
+        ],
+        "slides": [
+          4,
+          5
+        ]
+      }
+    ],
+    "annualized_revenue": 2400000.0,
+    "annualized_basis": "ARR stated on slide 5",
+    "implied_acv": "≈$50K per customer per year ($2.4M ÷ 48 customers; calculation)"
+  },
+  "funnel": {
+    "stages": [
+      {
+        "name": "Leads",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Qualified Opportunities",
+        "count": null,
+        "display": "Referenced, count not disclosed",
+        "basis": "not_disclosed",
+        "slides": [
+          8
+        ],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "LOIs / MOUs",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Pilots",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Paid Pilots",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Contracts",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Paying Customers",
+        "count": 48.0,
+        "display": "48",
+        "basis": "stated",
+        "slides": [
+          5
+        ],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Renewals / Expansion",
+        "count": null,
+        "display": "118% revenue retention / renewals; 93% revenue retention / renewals",
+        "basis": "stated",
+        "slides": [
+          5
+        ],
+        "conversion_from_previous": "Not disclosed"
+      }
+    ],
+    "stated_conversion_rates": [
+      {
+        "slide": 8,
+        "excerpt": "Win rate of 28% on qualified opportunities",
+        "in_notes": false
+      }
+    ],
+    "notes": [
+      "1 of 8 funnel stages have a disclosed count; missing stages are shown as Not disclosed."
+    ]
+  },
+  "vanity_metrics": [
+    {
+      "claim_id": "C09",
+      "metric": "Qualified pipeline",
+      "claimed": "Win rate of 28% on qualified opportunities",
+      "slide": 8,
+      "strength": "WEAK",
+      "reason": "Described as qualified, but qualification criteria and historical conversion are NOT DISCLOSED."
+    }
+  ],
+  "consistency_issues": [
+    {
+      "id": "I01",
+      "status": "CLEAR",
+      "check": "ARR reconciliation",
+      "title": "Recurring revenue reconciles with customers and pricing",
+      "detail": "ARR $2.4M (S5) vs 48 customers (S5) × $50K/yr (S4): claimed $2.4M, implied $2.4M.",
+      "slides": [
+        4,
+        5
+      ],
+      "claim_ids": [
+        "C01",
+        "C02"
+      ],
+      "evidence": [
+        {
+          "slide": 5,
+          "excerpt": "ARR of $2.4M as of June 2026, up from $1.1M in June 2025",
+          "relation": "context",
+          "note": null,
+          "in_notes": false
+        },
+        {
+          "slide": 5,
+          "excerpt": "48 paying customers under annual subscription contracts as of June 2026",
+          "relation": "context",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "question": null
+    },
+    {
+      "id": "I02",
+      "status": "CLEAR",
+      "check": "Undated traction claims",
+      "title": "Material traction figures are dated",
+      "detail": "Every material quantified claim has a period or date.",
+      "slides": [],
+      "claim_ids": [],
+      "evidence": [],
+      "question": null
+    }
+  ],
+  "score": {
+    "total": 86,
+    "components": [
+      {
+        "key": "paying_demand",
+        "name": "Paying Demand",
+        "score": 23,
+        "max_score": 25,
+        "evidence": [
+          "L5 evidence: $2.4M ARR (S5); 48 paying customers (S5); 3 named paying customers (S7); +5 more",
+          "Paying customers: 48 (Stated as paying on slide 5)",
+          "Annualized revenue $2.4M (ARR stated on slide 5)"
+        ],
+        "reasoning": "Paying demand is evidenced (with at least one dated or corroborated claim); points reflect customer count and revenue magnitude where reconcilable."
+      },
+      {
+        "key": "revenue_quality",
+        "name": "Revenue Quality",
+        "score": 20,
+        "max_score": 20,
+        "evidence": [
+          "Disclosed: Revenue period, Recognized vs contracted, Recurring vs one-time, Paying customer count, Average contract / customer value, Customer concentration, Renewals / retention, Expansion, Churn, Growth rate, ARR/MRR consistency",
+          "Not disclosed: Paid pilot vs production revenue, Repeat purchases"
+        ],
+        "reasoning": "11 of 13 revenue-quality attributes are disclosed."
+      },
+      {
+        "key": "customer_validation",
+        "name": "Customer Validation",
+        "score": 8,
+        "max_score": 15,
+        "evidence": [
+          "3 named paying customer(s)",
+          "Paying customer count stated: 48",
+          "1 attributed testimonial(s)"
+        ],
+        "reasoning": "Credit for identifiable customers whose relationship is stated; logos without a relationship earn nothing."
+      },
+      {
+        "key": "retention",
+        "name": "Retention / Repeat Behavior",
+        "score": 8,
+        "max_score": 10,
+        "evidence": [
+          "118% retention (S5)",
+          "93% retention (S5)"
+        ],
+        "reasoning": "Scored on the strongest disclosed retention, churn or repeat-purchase metric."
+      },
+      {
+        "key": "growth",
+        "name": "Growth Evidence",
+        "score": 10,
+        "max_score": 10,
+        "evidence": [
+          "Revenue reported for multiple periods (S5)",
+          "3-period series on slide 6"
+        ],
+        "reasoning": "Growth credited only where starting and ending values are disclosed; rates without bases earn little."
+      },
+      {
+        "key": "evidence_quality",
+        "name": "Evidence Quality",
+        "score": 7,
+        "max_score": 10,
+        "evidence": [
+          "10 material claims: 10 dated, 9 quantified, 0 unsupported (L0)"
+        ],
+        "reasoning": "Share of material claims that are dated, quantified and corroborated or named, less unsupported claims."
+      },
+      {
+        "key": "consistency",
+        "name": "Claim Consistency",
+        "score": 10,
+        "max_score": 10,
+        "evidence": [
+          "0 red flag(s), 0 verification item(s), 2 clear check(s)"
+        ],
+        "reasoning": "Starts at 10; -4 per red flag, -1 per verification item (max -5)."
+      }
+    ],
+    "stage": "Repeatable Revenue",
+    "stage_rationale": "Multiple paying customers with retention or multi-period growth evidence."
+  },
+  "diligence_questions": [
+    {
+      "rank": 1,
+      "question": "Please provide cohort-level gross and net revenue retention and logo churn supporting the 118% on slide 5.",
+      "rationale": "Headline claim classified as L5 recurring paying customers (confidence medium).",
+      "evidence_requested": [
+        "Recognized vs contracted split"
+      ],
+      "slides": [
+        5
+      ],
+      "related_ids": [
+        "C03"
+      ],
+      "priority": 63.5
+    },
+    {
+      "rank": 2,
+      "question": "How is the $1.9M pipeline on slide 8 qualified and weighted by stage, and what share of comparable pipeline has historically closed?",
+      "rationale": "Headline claim classified as L2 qualified sales pipeline (confidence medium).",
+      "evidence_requested": [
+        "Stage definitions and weighting"
+      ],
+      "slides": [
+        8
+      ],
+      "related_ids": [
+        "C10"
+      ],
+      "priority": 62.5
+    },
+    {
+      "rank": 3,
+      "question": "Please provide monthly recognized revenue and paying-customer counts for the last 24 months from management accounts, reconciled to the figures in the deck.",
+      "rationale": "Independent confirmation of the revenue trajectory.",
+      "evidence_requested": [
+        "Monthly management accounts"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 30.0
+    },
+    {
+      "rank": 4,
+      "question": "Please provide a customer list with contract start date, annual value, renewal date and status (paying, pilot or LOI) for every customer referenced in the deck.",
+      "rationale": "Ties each customer claim to a commercial relationship.",
+      "evidence_requested": [
+        "Customer contract register"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 28.0
+    },
+    {
+      "rank": 5,
+      "question": "What share of opportunities that entered the pipeline 6–12 months ago has closed, and at what average deal size?",
+      "rationale": "Historical conversion is needed to value pipeline.",
+      "evidence_requested": [
+        "Closed-won/lost history"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 24.0
+    }
+  ],
+  "assessment": {
+    "conclusion": "TRACTION SUBSTANTIATED",
+    "rationale": "The strongest evidence is $2.4M ARR (S5), classified L5 (strong commercial evidence). Revenue and customer figures are dated, consistent across slides and supported by retention or growth data. Score 86/100; commercial stage: Repeatable Revenue.",
+    "bottom_line": "The deck demonstrates genuine commercial traction at the repeatable revenue stage: $2.4M ARR (S5); 48 paying customers (S5), with figures that are dated and consistent across slides. Remaining diligence is confirmatory.",
+    "headline_claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C10"
+    ],
+    "evidence_shows": [
+      {
+        "key": "paying",
+        "label": "Confirmed paying demand",
+        "levels": [
+          5
+        ],
+        "summary": "$2.4M ARR (S5); 48 paying customers (S5); 3 named paying customers (S7); +5 more",
+        "claim_ids": [
+          "C01",
+          "C02",
+          "C08",
+          "C05",
+          "C06",
+          "C07",
+          "C03",
+          "C04"
+        ]
+      },
+      {
+        "key": "commitments",
+        "label": "Paid pilots, orders & signed contracts",
+        "levels": [
+          4
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      },
+      {
+        "key": "validation",
+        "label": "Unpaid pilots, trials & identifiable usage",
+        "levels": [
+          3
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      },
+      {
+        "key": "intent",
+        "label": "LOIs, partnerships & qualified pipeline",
+        "levels": [
+          2
+        ],
+        "summary": "$1.9M qualified pipeline (S8); Win rate of 28% on qualified opportunities (S8)",
+        "claim_ids": [
+          "C10",
+          "C09"
+        ]
+      },
+      {
+        "key": "interest",
+        "label": "Users, downloads & stated pipeline",
+        "levels": [
+          1
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      },
+      {
+        "key": "unsupported",
+        "label": "Unsupported or unclear claims",
+        "levels": [
+          0
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      }
+    ],
+    "key_findings": [
+      "Paying demand is evidenced by $2.4M ARR (S5); 48 paying customers (S5); +6 more; paying customers: 48 (stated as paying on slide 5).",
+      "Recurring revenue reconciles with deck figures: ARR $2.4M (S5) vs 48 customers (S5) × $50K/yr (S4): claimed $2.4M, implied $2.4M.",
+      "Retention evidence: 118% retention (S5); 93% retention (S5).",
+      "Non-revenue indicators (Win rate of 28% on qualified opportunities) show interest but not willingness to pay: Described as qualified, but qualification criteria and historical conversion are NOT…"
+    ],
+    "priority_issue_ids": []
+  },
+  "assumptions": [
+    "Reconciliation tolerance: within ±20% is CLEAR; beyond ×1.5 is a RED FLAG.",
+    "Two figures for the same metric and period differing by more than 5% are treated as inconsistent.",
+    "Pilots whose payment status is not stated are treated as unpaid; logos and 'customers include' lists are not treated as paying customers.",
+    "C08 (S7): Treated as recurring because the deck describes a subscription model (slide 4); the recurring vs one-time split is NOT DISCLOSED.",
+    "C09 (S8): Period taken from a slide-level date on slide 8.",
+    "Each customer pays the annualized price of $50K stated on slide 4",
+    "Reconciliation tolerance ±20% (clear) / ×1.5 (red flag)"
+  ],
+  "missing_information": [
+    "Paid pilot vs production revenue: The deck does not state how much revenue, if any, comes from pilots.",
+    "Repeat purchases: No repeat-purchase data.",
+    "Funnel stage 'Leads': Not disclosed",
+    "Funnel stage 'LOIs / MOUs': Not disclosed",
+    "Funnel stage 'Pilots': Not disclosed",
+    "Funnel stage 'Paid Pilots': Not disclosed",
+    "Funnel stage 'Contracts': Not disclosed"
+  ],
+  "warnings": [],
+  "quality_control": [
+    {
+      "name": "Adaptive text budget",
+      "passed": true,
+      "details": "Level 0 of 5: body 7.6 pt; 594 of 720 pt used."
+    },
+    {
+      "name": "PDF is exactly one page",
+      "passed": true,
+      "details": "1 page(s)."
+    },
+    {
+      "name": "US Letter page size",
+      "passed": true,
+      "details": "612 × 792 pt."
+    },
+    {
+      "name": "All text is readable",
+      "passed": true,
+      "details": "Smallest text 6.8 pt across 109 lines."
+    },
+    {
+      "name": "No clipped content",
+      "passed": true,
+      "details": "All text within page margins."
+    },
+    {
+      "name": "No overlapping text",
+      "passed": true,
+      "details": "No overlapping text lines."
+    },
+    {
+      "name": "Required report sections present",
+      "passed": true,
+      "details": "All sections present."
+    },
+    {
+      "name": "Fonts embedded",
+      "passed": true,
+      "details": "4 font(s): Helvetica, OpenSans-Bold, OpenSans-Regular, OpenSans-SemiBold."
+    }
+  ]
+}

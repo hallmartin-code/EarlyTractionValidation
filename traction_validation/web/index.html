@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TEN Capital Network — Traction Validation Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1526">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="public/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="public/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="public/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
+<link rel="manifest" href="public/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0B1526; --navy-900:#101E33; --navy-800:#16283F; --navy-700:#1E354F; --navy-600:#2A4563;
+    --coral:#EE5A4E; --coral-soft:#F0776C; --amber:#F3A22A; --teal:#35BEBB; --sky:#7AB8F5;
+    --ink-100:#F3F6FA; --ink-300:#C4D0E0; --ink-500:#7E90A8; --ink-600:#5C6E86;
+    --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --display:'Sora', 'Inter', system-ui, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  html, body{ margin:0; padding:0; background:var(--navy-950); color:var(--ink-100); font-family:var(--sans); min-height:100vh; }
+  body{ display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; position:relative; overflow-x:hidden; }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(480px 380px at 14% 8%, rgba(238,90,78,0.14), transparent 60%),
+      radial-gradient(480px 380px at 86% 6%, rgba(243,162,42,0.12), transparent 60%),
+      radial-gradient(560px 420px at 50% 100%, rgba(53,190,187,0.14), transparent 60%);
+  }
+  .stage{ position:relative; z-index:1; width:100%; max-width:620px; min-width:0; transition:max-width .25s ease; }
+  .stage.wide{ max-width:800px; }
+  .brand{ display:flex; align-items:center; gap:12px; margin-bottom:28px; padding-left:4px; }
+  .brand-mark{ width:34px; height:34px; flex-shrink:0; }
+  .brand-word{ font-family:var(--display); font-weight:800; font-size:15px; letter-spacing:.04em; line-height:1.15; text-transform:uppercase; }
+  .brand-word span{ display:block; font-weight:600; font-size:10px; letter-spacing:.22em; color:var(--ink-500); margin-top:2px; }
+  .card{ background:linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%); border:1px solid var(--navy-700); border-radius:20px;
+         padding:44px 44px 36px; position:relative; overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,.55); }
+  .card::after{ content:""; position:absolute; top:-2px; left:44px; right:44px; height:2px; border-radius:2px;
+                background:linear-gradient(90deg, var(--coral), var(--amber), var(--teal)); }
+  .eyebrow{ display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  .eyebrow::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 3px rgba(53,190,187,.18); }
+  h1{ font-family:var(--display); font-size:28px; font-weight:700; line-height:1.25; margin:0 0 12px; letter-spacing:-.01em; }
+  h1 .arrow{ color:var(--ink-500); font-weight:400; margin:0 4px; }
+  .grad{ background:linear-gradient(90deg, var(--coral-soft), var(--amber)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede{ color:var(--ink-300); font-size:15px; line-height:1.6; margin:0 0 30px; max-width:50ch; }
+  .dropzone{ position:relative; display:block; border:1.5px dashed var(--navy-700); border-radius:14px; padding:38px 24px; text-align:center; cursor:pointer;
+             background:rgba(255,255,255,.015); transition:border-color .18s ease, background .18s ease; }
+  .dropzone:hover, .dropzone.dragging{ border-color:var(--teal); background:rgba(53,190,187,.05); }
+  .dropzone:focus-within{ outline:2px solid var(--teal); outline-offset:3px; }
+  .dropzone.has-file{ border-style:solid; border-color:var(--navy-600); }
+  .dropzone-icon{ width:38px; height:38px; margin:0 auto 14px; border-radius:10px; border:1px solid var(--navy-700);
+                  background:linear-gradient(135deg, rgba(238,90,78,.16), rgba(243,162,42,.16)); display:flex; align-items:center; justify-content:center; }
+  .dropzone-icon svg{ width:18px; height:18px; }
+  .dropzone-title{ font-size:15px; font-weight:600; margin-bottom:6px; }
+  .dropzone-sub{ font-family:var(--mono); font-size:11.5px; color:var(--ink-500); }
+  .dropzone-sub b{ color:var(--ink-300); font-weight:500; }
+  .file-input{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; clip:rect(0 0 0 0); }
+  .file-chip{ display:flex; align-items:center; gap:12px; margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(53,190,187,.07); border:1px solid rgba(53,190,187,.28); }
+  .file-chip .ext{ font-family:var(--mono); font-size:10.5px; font-weight:500; text-transform:uppercase; color:var(--navy-950); background:var(--teal); border-radius:6px; padding:4px 7px; }
+  .file-chip .meta{ flex:1; min-width:0; }
+  .file-chip .name{ font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .file-chip .size{ font-family:var(--mono); font-size:11px; color:var(--ink-500); margin-top:2px; }
+  .icon-btn{ border:1px solid var(--navy-700); background:transparent; color:var(--ink-300); border-radius:8px; width:30px; height:30px; cursor:pointer; font-size:16px; line-height:1; }
+  .icon-btn:hover{ border-color:var(--coral); color:var(--coral-soft); }
+  .icon-btn:focus-visible, .cta:focus-visible, .btn:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  .alert{ margin-top:14px; padding:12px 14px; border-radius:12px; font-size:13.5px; line-height:1.5; background:rgba(238,90,78,.1); border:1px solid rgba(238,90,78,.4); color:#FFD7D2; }
+  .alert b{ color:var(--coral-soft); }
+  .cta{ width:100%; margin-top:22px; padding:16px 20px; border:none; border-radius:12px; cursor:pointer;
+        background:linear-gradient(90deg, var(--coral) 0%, var(--coral-soft) 45%, var(--amber) 100%); color:#17130E;
+        font-family:var(--display); font-weight:700; font-size:15px; transition:filter .15s ease, transform .15s ease; box-shadow:0 10px 24px -10px rgba(238,90,78,.45); }
+  .cta:hover:not(:disabled){ filter:brightness(1.06); transform:translateY(-1px); }
+  .cta:disabled{ opacity:.38; cursor:not-allowed; box-shadow:none; }
+  .disclosure{ margin-top:22px; padding-top:18px; border-top:1px solid var(--navy-700); font-size:12px; line-height:1.6; color:var(--ink-500); }
+  .disclosure code{ font-family:var(--mono); background:var(--navy-950); border:1px solid var(--navy-700); color:var(--ink-300); padding:2px 6px; border-radius:5px; font-size:11.5px; }
+  .progress-file{ font-family:var(--mono); font-size:12px; color:var(--ink-500); margin:-4px 0 22px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bar{ position:relative; height:6px; border-radius:6px; background:var(--navy-950); overflow:hidden; border:1px solid var(--navy-700); }
+  .bar::after{ content:""; position:absolute; top:0; bottom:0; left:-40%; width:40%; border-radius:6px; background:linear-gradient(90deg, var(--coral), var(--amber), var(--teal)); animation:slide 1.6s ease-in-out infinite; }
+  @keyframes slide{ 0%{ left:-40%; } 100%{ left:100%; } }
+  .elapsed{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:11.5px; color:var(--ink-500); margin:10px 0 24px; }
+  .elapsed b{ color:var(--ink-100); font-weight:500; }
+  .steps{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .steps li{ display:flex; align-items:center; gap:12px; font-size:14px; color:var(--ink-500); }
+  .steps .dot{ width:22px; height:22px; flex-shrink:0; border-radius:50%; border:1.5px solid var(--navy-600); display:flex; align-items:center; justify-content:center; font-size:12px; }
+  .steps li.active{ color:var(--ink-100); }
+  .steps li.active .dot{ border-color:var(--amber); box-shadow:0 0 0 4px rgba(243,162,42,.14); }
+  .steps li.active .dot::after{ content:""; width:8px; height:8px; border-radius:50%; background:var(--amber); animation:pulse 1.2s ease-in-out infinite; }
+  .steps li.done{ color:var(--ink-300); }
+  .steps li.done .dot{ border-color:var(--teal); background:rgba(53,190,187,.16); color:var(--teal); }
+  .steps li.done .dot::after{ content:"✓"; }
+  @keyframes pulse{ 50%{ transform:scale(.6); opacity:.6; } }
+  .hint{ margin-top:22px; font-size:12px; color:var(--ink-500); }
+  .result-head{ display:flex; gap:24px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+  .result-head h2{ font-family:var(--display); font-size:26px; font-weight:700; margin:0 0 6px; }
+  .result-meta{ font-size:13px; color:var(--ink-300); line-height:1.6; }
+  .result-meta span + span::before{ content:"·"; margin:0 8px; color:var(--ink-600); }
+  .score{ text-align:right; }
+  .score-num{ font-family:var(--display); font-size:48px; font-weight:800; line-height:1; }
+  .score-num small{ font-size:16px; font-weight:600; color:var(--ink-500); }
+  .score-label{ font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-500); margin-top:6px; }
+  .pill{ display:inline-block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:999px; border:1px solid currentColor; }
+  .pill.SUBSTANTIATED{ color:var(--teal); background:rgba(53,190,187,.1); }
+  .pill.MOSTLY_SUBSTANTIATED{ color:var(--sky); background:rgba(122,184,245,.1); }
+  .pill.REQUIRES_VERIFICATION{ color:var(--amber); background:rgba(243,162,42,.1); }
+  .pill.OVERSTATED{ color:var(--coral-soft); background:rgba(238,90,78,.1); }
+  .pill.INSUFFICIENT{ color:var(--ink-300); background:rgba(196,208,224,.08); }
+  .classification{ margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:12.5px; color:var(--ink-500); }
+  .rationale{ margin:14px 0 0; font-size:14px; line-height:1.65; color:var(--ink-300); }
+  .section-title{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin:30px 0 12px; }
+  .scores{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 22px; }
+  .score-row{ display:grid; grid-template-columns:1fr auto; gap:6px 10px; font-size:13px; align-items:center; }
+  .score-row .val{ font-family:var(--mono); font-size:12px; color:var(--ink-300); }
+  .score-row .track{ grid-column:1 / -1; height:5px; border-radius:5px; background:var(--navy-950); overflow:hidden; }
+  .score-row .fill{ height:100%; border-radius:5px; }
+  .issue{ display:grid; grid-template-columns:auto 1fr; gap:4px 14px; padding:12px 0; border-top:1px solid var(--navy-700); }
+  .issue:first-of-type{ border-top:none; padding-top:4px; }
+  .sev{ align-self:start; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.06em; padding:4px 8px; border-radius:6px; white-space:nowrap; }
+  .sev.RED{ background:rgba(238,90,78,.18); color:var(--coral-soft); }
+  .sev.VERIFY{ background:rgba(243,162,42,.14); color:var(--amber); }
+  .issue-title{ font-size:14px; line-height:1.5; }
+  .issue-title small{ font-family:var(--mono); font-size:11px; color:var(--ink-500); margin-left:6px; }
+  .questions{ margin:0; padding-left:20px; display:grid; gap:10px; font-size:14px; line-height:1.55; color:var(--ink-300); }
+  .takeaway{ margin:0; padding:16px 18px; border-left:3px solid var(--amber); background:rgba(243,162,42,.06); border-radius:0 12px 12px 0; font-size:14px; line-height:1.65; }
+  .actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .actions .cta{ width:auto; flex:1 1 220px; margin-top:0; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+  .btn{ flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center; padding:15px 18px; border-radius:12px; border:1px solid var(--navy-600);
+        background:transparent; color:var(--ink-100); font-family:var(--display); font-weight:600; font-size:14px; text-decoration:none; cursor:pointer; }
+  .btn:hover{ border-color:var(--teal); color:var(--teal); }
+  .status-line{ display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:18px; font-size:12.5px; color:var(--ink-500); }
+  .status-line .ok{ color:var(--teal); }
+  .status-line .warn{ color:var(--coral-soft); }
+  footer{ text-align:center; margin-top:22px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--ink-600); text-transform:uppercase; }
+  @media (max-width: 560px){
+    body{ padding:28px 14px; }
+    .card{ padding:32px 22px 28px; }
+    .card::after{ left:22px; right:22px; }
+    h1{ font-size:23px; }
+    .scores{ grid-template-columns:1fr; }
+    .score{ text-align:left; }
+    .result-head{ flex-direction:column-reverse; gap:14px; }
+    .actions .cta, .actions .btn{ flex:1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+    .bar::after{ left:0; width:100%; opacity:.6; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="brand">
+    <img class="brand-mark" src="public/ten-capital-icon.png" width="34" height="34" alt="" aria-hidden="true">
+    <div class="brand-word">Ten Capital<span>Network</span></div>
+  </div>
+
+  <main class="card">
+    <section id="view-upload" aria-labelledby="title-upload">
+      <div class="eyebrow">Traction Analyzer</div>
+      <h1 id="title-upload">Pitch Deck<span class="arrow">&rarr;</span><span class="grad">Traction Review</span></h1>
+      <p class="lede" id="lede">Upload a pitch deck and get a polished one-page investor PDF that separates genuine paying demand from pilots, LOIs, pipeline and user counts.</p>
+      <form id="upload-form" novalidate>
+        <label class="dropzone" id="dropzone" for="deck-upload">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink-100)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/>
+            </svg>
+          </div>
+          <div class="dropzone-title" id="dropzone-title">Click to choose a deck</div>
+          <div class="dropzone-sub" id="dropzone-sub"></div>
+          <input class="file-input" type="file" id="deck-upload" name="deck" accept=".pdf,.pptx,.ppt">
+        </label>
+        <div class="file-chip" id="file-chip" hidden>
+          <span class="ext" id="file-ext"></span>
+          <div class="meta"><div class="name" id="file-name"></div><div class="size" id="file-size"></div></div>
+          <button class="icon-btn" type="button" id="file-clear" aria-label="Remove selected file">&times;</button>
+        </div>
+        <div class="alert" id="upload-error" role="alert" hidden></div>
+        <button class="cta" type="submit" id="submit" disabled>Generate traction review PDF</button>
+      </form>
+      <div class="disclosure" id="disclosure"></div>
+    </section>
+
+    <section id="view-progress" aria-labelledby="title-progress" hidden>
+      <div class="eyebrow">Analyzing</div>
+      <h1 id="title-progress">Separating <span class="grad">paying demand</span> from the story</h1>
+      <div class="progress-file" id="progress-file"></div>
+      <div class="bar" role="progressbar" aria-label="Analysis in progress"></div>
+      <div class="elapsed"><span>Elapsed <b id="elapsed">0:00</b></span><span id="eta"></span></div>
+      <ol class="steps" id="steps" aria-live="polite"></ol>
+      <p class="hint">Keep this tab open. The deck is deleted from the server as soon as the report is generated.</p>
+    </section>
+
+    <section id="view-result" aria-labelledby="result-company" hidden>
+      <div class="eyebrow">Report ready</div>
+      <div class="result-head">
+        <div><h2 id="result-company"></h2><div class="result-meta" id="result-meta"></div></div>
+        <div class="score"><div class="score-num"><span id="result-score"></span><small>/100</small></div><div class="score-label">Traction credibility</div></div>
+      </div>
+      <div class="classification"><span class="pill" id="result-class"></span><span id="result-stage"></span></div>
+      <p class="rationale" id="result-rationale"></p>
+
+      <div class="section-title">Red flags / verification items</div>
+      <div id="result-issues"></div>
+
+      <div class="section-title">Investor questions</div>
+      <ol class="questions" id="result-questions"></ol>
+
+      <div class="section-title">Bottom line</div>
+      <p class="takeaway" id="result-bottom"></p>
+
+      <div class="section-title">Traction credibility score</div>
+      <div class="scores" id="result-scores"></div>
+
+      <div class="actions">
+        <a class="cta" id="download-pdf" href="#" download>Download one-page PDF</a>
+        <a class="btn" id="download-json" href="#" download>JSON</a>
+        <button class="btn" type="button" id="again">Analyze another deck</button>
+      </div>
+      <div class="status-line" id="result-status"></div>
+    </section>
+  </main>
+  <footer>Powered by TEN Capital Network</footer>
+</div>
+
+<script id="tv-config" type="application/json">__TV_CONFIG__</script>
+<script>
+(function () {
+  "use strict";
+  var config = {};
+  try { config = JSON.parse(document.getElementById("tv-config").textContent); } catch (e) { config = {}; }
+  var MAX_MB = config.maxMb || 50;
+  var EXTENSIONS = config.extensions || [".pdf", ".pptx", ".ppt"];
+  var $ = function (id) { return document.getElementById(id); };
+  var views = { upload: $("view-upload"), progress: $("view-progress"), result: $("view-result") };
+  var input = $("deck-upload"), dropzone = $("dropzone"), submit = $("submit");
+  var selected = null, timer = null, started = 0;
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+  function show(name) {
+    Object.keys(views).forEach(function (key) { views[key].hidden = key !== name; });
+    $("stage").classList.toggle("wide", name === "result");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function formatSize(bytes) { return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB"; }
+
+  var sub = $("dropzone-sub");
+  EXTENSIONS.forEach(function (ext, i) { if (i) sub.appendChild(document.createTextNode(" · ")); sub.appendChild(el("b", null, ext)); });
+  sub.appendChild(document.createTextNode("  ·  up to " + MAX_MB + " MB"));
+  var disclosure = $("disclosure");
+  disclosure.appendChild(document.createTextNode("The uploaded file is processed on the server and deleted after analysis. " +
+    (config.engine === "llm" ? "Claude (" + (config.model || "") + ") identifies the claims; every quote is verified against the deck and scored by deterministic rules. "
+                             : "Claims are extracted and scored by the deterministic TEN Capital rules engine. ")));
+  if (config.emailEnabled && config.emailTo && config.emailTo.length) {
+    disclosure.appendChild(document.createTextNode("A copy of every generated review is emailed to "));
+    config.emailTo.forEach(function (address, i) {
+      if (i) disclosure.appendChild(document.createTextNode(", "));
+      disclosure.appendChild(el("code", null, address));
+    });
+    disclosure.appendChild(document.createTextNode(". "));
+  }
+  disclosure.appendChild(document.createTextNode("Reports are available to download for " + (config.retentionMinutes || 120) + " minutes."));
+
+  function setError(message) {
+    var box = $("upload-error");
+    box.hidden = !message;
+    box.textContent = "";
+    if (message) { box.appendChild(el("b", null, "Couldn't analyze this deck. ")); box.appendChild(document.createTextNode(message)); }
+  }
+  function choose(file) {
+    setError("");
+    if (!file) { clearFile(); return; }
+    var ext = (file.name.match(/\.[^.]+$/) || [""])[0].toLowerCase();
+    if (EXTENSIONS.indexOf(ext) < 0) { clearFile(); setError("Upload a PDF, PPT or PPTX file (" + (ext || "no extension") + " is not supported)."); return; }
+    if (file.size === 0) { clearFile(); setError("That file is empty."); return; }
+    if (file.size > MAX_MB * 1048576) { clearFile(); setError("That file is " + formatSize(file.size) + "; the limit is " + MAX_MB + " MB."); return; }
+    selected = file;
+    $("file-ext").textContent = ext.slice(1);
+    $("file-name").textContent = file.name;
+    $("file-size").textContent = formatSize(file.size);
+    $("file-chip").hidden = false;
+    dropzone.classList.add("has-file");
+    $("dropzone-title").textContent = "Deck selected. Click to choose a different file";
+    submit.disabled = false;
+  }
+  function clearFile() {
+    selected = null; input.value = ""; $("file-chip").hidden = true; dropzone.classList.remove("has-file");
+    $("dropzone-title").textContent = "Click to choose a deck"; submit.disabled = true;
+  }
+  input.addEventListener("change", function () { choose(input.files[0]); });
+  $("file-clear").addEventListener("click", function () { clearFile(); setError(""); input.focus(); });
+  ["dragenter", "dragover"].forEach(function (t) { dropzone.addEventListener(t, function (e) { e.preventDefault(); dropzone.classList.add("dragging"); }); });
+  ["dragleave", "dragend", "drop"].forEach(function (t) { dropzone.addEventListener(t, function () { dropzone.classList.remove("dragging"); }); });
+  dropzone.addEventListener("drop", function (e) { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files.length) choose(e.dataTransfer.files[0]); });
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  var STEPS = [
+    { at: 0, label: "Uploading securely" },
+    { at: 2, label: "Reading slides, tables and notes" },
+    { at: 5, label: config.engine === "llm" ? "Claude identifying traction claims (quotes verified against slides)" : "Identifying and classifying traction claims" },
+    { at: config.engine === "llm" ? 60 : 9, label: "Reconciling revenue, customers and pricing across slides" },
+    { at: config.engine === "llm" ? 75 : 12, label: "Scoring and rendering the one-page PDF" }
+  ];
+  function renderSteps(seconds, complete) {
+    var list = $("steps"); list.textContent = "";
+    var active = 0;
+    STEPS.forEach(function (s, i) { if (seconds >= s.at) active = i; });
+    STEPS.forEach(function (s, i) {
+      var li = el("li", complete || i < active ? "done" : i === active ? "active" : "");
+      li.appendChild(el("span", "dot")); li.appendChild(el("span", null, s.label)); list.appendChild(li);
+    });
+  }
+  function tick() {
+    var seconds = Math.floor((Date.now() - started) / 1000);
+    $("elapsed").textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    renderSteps(seconds, false);
+  }
+  function startProgress(filename) {
+    $("progress-file").textContent = filename;
+    $("eta").textContent = config.engine === "llm" ? "Usually 1–3 minutes" : "Usually under 20 seconds";
+    started = Date.now(); tick(); clearInterval(timer); timer = setInterval(tick, 1000); show("progress");
+  }
+  function stopProgress() { clearInterval(timer); timer = null; }
+  function barColor(r) { return r < 0.34 ? "var(--coral)" : r < 0.67 ? "var(--amber)" : "var(--teal)"; }
+
+  function renderResult(data) {
+    $("result-company").textContent = data.company || "Company";
+    var meta = $("result-meta"); meta.textContent = "";
+    [["Sector", data.sector], ["Stage", data.stage], ["Raise", data.raise]].forEach(function (p) { if (p[1]) meta.appendChild(el("span", null, p[0] + " " + p[1])); });
+    $("result-score").textContent = data.score;
+    var pill = $("result-class"); pill.className = "pill " + (data.conclusion_key || ""); pill.textContent = data.conclusion;
+    $("result-stage").textContent = "Commercial stage: " + data.commercial_stage + " · " + data.claims + " claims classified";
+    $("result-rationale").textContent = data.rationale || "";
+
+    var issues = $("result-issues"); issues.textContent = "";
+    (data.issues || []).forEach(function (issue) {
+      var row = el("div", "issue");
+      row.appendChild(el("span", "sev " + (issue.status === "RED FLAG" ? "RED" : "VERIFY"), issue.status));
+      var title = el("div", "issue-title", issue.title);
+      if (issue.slides && issue.slides.length && !/\(S\d|slides? \d/.test(issue.title)) title.appendChild(el("small", null, "slides " + issue.slides.join(", ")));
+      row.appendChild(title); issues.appendChild(row);
+    });
+    if (!issues.childNodes.length) issues.appendChild(el("p", "rationale", "No red flags or verification items identified."));
+
+    var qs = $("result-questions"); qs.textContent = "";
+    (data.questions || []).forEach(function (q) { qs.appendChild(el("li", null, q)); });
+    $("result-bottom").textContent = data.bottom_line || "";
+
+    var scores = $("result-scores"); scores.textContent = "";
+    (data.components || []).forEach(function (s) {
+      var ratio = s.max ? s.score / s.max : 0;
+      var row = el("div", "score-row");
+      row.appendChild(el("span", null, s.name)); row.appendChild(el("span", "val", s.score + "/" + s.max));
+      var track = el("div", "track"), fill = el("div", "fill");
+      fill.style.width = Math.max(2, Math.round(ratio * 100)) + "%"; fill.style.background = barColor(ratio);
+      track.appendChild(fill); row.appendChild(track); scores.appendChild(row);
+    });
+    $("download-pdf").href = "reports/" + data.report_id + "/pdf";
+    $("download-json").href = "reports/" + data.report_id + "/json";
+
+    var status = $("result-status"); status.textContent = "";
+    var checks = data.quality_control || [];
+    var passed = checks.filter(function (c) { return c.passed; }).length;
+    if (checks.length) status.appendChild(el("span", passed === checks.length ? "ok" : "warn", "✓ " + passed + "/" + checks.length + " PDF quality checks passed"));
+    status.appendChild(el("span", null, data.engine && data.engine.name === "llm" ? "Claims proposed by " + (data.engine.model || "Claude") + ", verified by rules" : "Rules engine"));
+    if (data.email && data.email.sent) status.appendChild(el("span", "ok", "✉ " + data.email.detail));
+    else if (data.email && data.email.detail && data.email.detail.indexOf("disabled") < 0) status.appendChild(el("span", "warn", "Email not sent: " + data.email.detail));
+    (data.warnings || []).slice(0, 2).forEach(function (w) { status.appendChild(el("span", "warn", w)); });
+    show("result");
+  }
+
+  function explain(code, detail) {
+    if (code === 401) return "Your session has expired. Reload the page and sign in again.";
+    if (code === 413) return "The file is larger than the " + MAX_MB + " MB limit.";
+    if (code === 502 || code === 504) return "The server took too long to respond. Try again in a minute.";
+    return detail || ("The server returned an error (" + code + ").");
+  }
+  $("upload-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!selected) return;
+    setError(""); submit.disabled = true;
+    startProgress(selected.name + " · " + formatSize(selected.size));
+    var body = new FormData(); body.append("deck", selected);
+    fetch("analyze", { method: "POST", body: body, credentials: "same-origin" })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { response: r, data: d }; }); })
+      .then(function (r) {
+        stopProgress();
+        if (!r.response.ok) { show("upload"); setError(explain(r.response.status, r.data.detail)); submit.disabled = !selected; return; }
+        renderSteps(9999, true);
+        setTimeout(function () { renderResult(r.data); }, 350);
+      })
+      .catch(function () { stopProgress(); show("upload"); setError("Network error. Check your connection and try again."); submit.disabled = !selected; });
+  });
+  $("again").addEventListener("click", function () { clearFile(); setError(""); show("upload"); });
+})();
+</script>
+</body>
+</html>

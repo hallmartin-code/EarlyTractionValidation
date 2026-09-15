@@ -1,0 +1,545 @@
+{
+  "generated_at": "2026-09-15T09:45:22.525565",
+  "analysis_date": "2026-09-15",
+  "engine": {
+    "name": "rules",
+    "model": null,
+    "notes": []
+  },
+  "document": {
+    "filename": "orbitra_sparse.pdf",
+    "file_type": "pdf",
+    "sha256": "f8c76e8fe5449a68ddc9c4b9abfdac41615f1b046e2a7c3a865a4fa6bde47f66",
+    "slide_count": 4,
+    "text_slide_count": 3,
+    "image_only_slides": [],
+    "ocr_slides": [],
+    "extraction_warnings": []
+  },
+  "company": {
+    "name": {
+      "value": "Orbitra",
+      "slides": [
+        1
+      ],
+      "excerpt": "Orbitra"
+    },
+    "sector": {
+      "value": "NOT DISCLOSED",
+      "slides": [],
+      "excerpt": null
+    },
+    "stage": {
+      "value": "Seed",
+      "slides": [
+        4
+      ],
+      "excerpt": "Seeking $2M seed funding."
+    },
+    "raise_amount": {
+      "value": "$2M",
+      "slides": [
+        4
+      ],
+      "excerpt": "Seeking $2M seed funding."
+    },
+    "business_model": {
+      "value": "B2B",
+      "slides": [],
+      "excerpt": "(inferred from pricing and revenue wording)"
+    }
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Strong interest from enterprise customers",
+      "slide": 3,
+      "slides": [
+        3
+      ],
+      "slide_title": "Momentum",
+      "in_notes": false,
+      "metric": "pipeline",
+      "metric_label": "Pipeline / discussions",
+      "value_text": null,
+      "value": null,
+      "unit": null,
+      "money_value": null,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "NOT DISCLOSED",
+      "period_basis": "not_disclosed",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 3,
+          "excerpt": "Strong interest from enterprise customers",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "unqualified_pipeline",
+      "category_label": "Unqualified or stated pipeline",
+      "evidence_level": 1,
+      "evidence_level_name": "Interest Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "Pipeline is unqualified: stage definitions, weighting and conversion NOT DISCLOSED.",
+      "missing_information": [
+        "Qualification criteria",
+        "Named accounts and stages",
+        "Historical conversion",
+        "Quantified figure"
+      ],
+      "diligence_question": "Please break down the pipeline on slide 3 by stage, expected close date and named account, with historical pipeline-to-close conversion.",
+      "confidence": "Low",
+      "assumptions": [],
+      "classification_basis": "Pipeline/discussions wording",
+      "source": "rules",
+      "materiality": 7.5
+    },
+    {
+      "id": "C02",
+      "claim": "Growing rapidly with great feedback from the market",
+      "slide": 3,
+      "slides": [
+        3
+      ],
+      "slide_title": "Momentum",
+      "in_notes": false,
+      "metric": "growth",
+      "metric_label": "Growth",
+      "value_text": null,
+      "value": null,
+      "unit": null,
+      "money_value": null,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "NOT DISCLOSED",
+      "period_basis": "not_disclosed",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 3,
+          "excerpt": "Growing rapidly with great feedback from the market",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "other",
+      "category_label": "Other traction indicator",
+      "evidence_level": 0,
+      "evidence_level_name": "Unsupported",
+      "paying_demand": "REQUIRES VERIFICATION",
+      "misleading_terminology": false,
+      "terminology_note": "Growth is asserted without the underlying metric, starting value or period.",
+      "missing_information": [
+        "Commercial relationship / payment status",
+        "Period"
+      ],
+      "diligence_question": "Please provide the underlying data, definition and period for the claim on slide 3.",
+      "confidence": "Low",
+      "assumptions": [],
+      "classification_basis": "Growth statement",
+      "source": "rules",
+      "materiality": 5.5
+    }
+  ],
+  "supporting_metrics": [],
+  "forecasts": [],
+  "time_series": [],
+  "customer_evidence": {
+    "customer_counts": [],
+    "paying_customer_count": null,
+    "paying_customer_basis": "NOT DISCLOSED",
+    "named_counterparties": [],
+    "logo_slides": [],
+    "testimonials": [],
+    "concentration": "NOT DISCLOSED",
+    "concentration_slides": []
+  },
+  "revenue_evidence": {
+    "revenue_claimed": false,
+    "figures": [],
+    "quality_tests": [
+      {
+        "attribute": "Revenue claimed",
+        "status": "NOT DISCLOSED",
+        "detail": "No revenue is claimed.",
+        "slides": []
+      }
+    ],
+    "reconciliations": [],
+    "annualized_revenue": null,
+    "annualized_basis": "NOT DISCLOSED",
+    "implied_acv": "NOT DISCLOSED"
+  },
+  "funnel": {
+    "stages": [
+      {
+        "name": "Leads",
+        "count": null,
+        "display": "Referenced, count not disclosed",
+        "basis": "not_disclosed",
+        "slides": [
+          3
+        ],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Qualified Opportunities",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "LOIs / MOUs",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Pilots",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Paid Pilots",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Contracts",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Paying Customers",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Renewals / Expansion",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      }
+    ],
+    "stated_conversion_rates": [],
+    "notes": [
+      "0 of 8 funnel stages have a disclosed count; missing stages are shown as Not disclosed."
+    ]
+  },
+  "vanity_metrics": [
+    {
+      "claim_id": "C01",
+      "metric": "Pipeline / discussions",
+      "claimed": "Strong interest from enterprise customers",
+      "slide": 3,
+      "strength": "WEAK",
+      "reason": "Unqualified pipeline or discussions: no stage definitions, weighting or historical close rate."
+    },
+    {
+      "claim_id": "C02",
+      "metric": "Growth",
+      "claimed": "Growing rapidly with great feedback from the market",
+      "slide": 3,
+      "strength": "WEAK",
+      "reason": "Growth rate without starting values; small bases produce large percentages."
+    }
+  ],
+  "consistency_issues": [],
+  "score": {
+    "total": 6,
+    "components": [
+      {
+        "key": "paying_demand",
+        "name": "Paying Demand",
+        "score": 0,
+        "max_score": 25,
+        "evidence": [],
+        "reasoning": "No paying customers, revenue or commercial commitments are evidenced."
+      },
+      {
+        "key": "revenue_quality",
+        "name": "Revenue Quality",
+        "score": 0,
+        "max_score": 20,
+        "evidence": [
+          "No revenue figures in the deck"
+        ],
+        "reasoning": "Nothing to assess; missing revenue information earns no points."
+      },
+      {
+        "key": "customer_validation",
+        "name": "Customer Validation",
+        "score": 0,
+        "max_score": 15,
+        "evidence": [],
+        "reasoning": "No identifiable customer validation in the deck."
+      },
+      {
+        "key": "retention",
+        "name": "Retention / Repeat Behavior",
+        "score": 0,
+        "max_score": 10,
+        "evidence": [],
+        "reasoning": "No retention, churn, renewal or repeat-purchase data is disclosed."
+      },
+      {
+        "key": "growth",
+        "name": "Growth Evidence",
+        "score": 0,
+        "max_score": 10,
+        "evidence": [],
+        "reasoning": "No growth evidence with values over time."
+      },
+      {
+        "key": "evidence_quality",
+        "name": "Evidence Quality",
+        "score": 0,
+        "max_score": 10,
+        "evidence": [
+          "1 material claims: 0 dated, 0 quantified, 0 unsupported (L0)"
+        ],
+        "reasoning": "Share of material claims that are dated, quantified and corroborated or named, less unsupported claims."
+      },
+      {
+        "key": "consistency",
+        "name": "Claim Consistency",
+        "score": 6,
+        "max_score": 10,
+        "evidence": [
+          "0 red flag(s), 0 verification item(s), 0 clear check(s)",
+          "Capped at 6: too few material claims to cross-check"
+        ],
+        "reasoning": "Starts at 10; -4 per red flag, -1 per verification item (max -5)."
+      }
+    ],
+    "stage": "Interest",
+    "stage_rationale": "Only interest indicators (users, downloads, discussions) or unsupported claims."
+  },
+  "diligence_questions": [
+    {
+      "rank": 1,
+      "question": "Please break down the pipeline on slide 3 by stage, expected close date and named account, with historical pipeline-to-close conversion.",
+      "rationale": "Headline claim classified as L1 unqualified or stated pipeline (confidence low).",
+      "evidence_requested": [
+        "Qualification criteria",
+        "Named accounts and stages",
+        "Historical conversion"
+      ],
+      "slides": [
+        3
+      ],
+      "related_ids": [
+        "C01"
+      ],
+      "priority": 62.5
+    },
+    {
+      "rank": 2,
+      "question": "Please provide the underlying data, definition and period for the claim on slide 3.",
+      "rationale": "Headline claim classified as L0 other traction indicator (confidence low).",
+      "evidence_requested": [
+        "Commercial relationship / payment status",
+        "Period"
+      ],
+      "slides": [
+        3
+      ],
+      "related_ids": [
+        "C02"
+      ],
+      "priority": 60.5
+    },
+    {
+      "rank": 3,
+      "question": "Beyond the deck, what evidence of willingness to pay exists (paid pilots, purchase orders, deposits or signed LOIs with pricing), and can you share the documents?",
+      "rationale": "No paying demand or commercial commitment is evidenced in the deck.",
+      "evidence_requested": [
+        "Paid pilot agreements",
+        "Signed LOIs",
+        "Purchase orders"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 58.0
+    },
+    {
+      "rank": 4,
+      "question": "What share of opportunities that entered the pipeline 6–12 months ago has closed, and at what average deal size?",
+      "rationale": "Historical conversion is needed to value pipeline.",
+      "evidence_requested": [
+        "Closed-won/lost history"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 24.0
+    },
+    {
+      "rank": 5,
+      "question": "Please provide a dated KPI table covering customers, revenue, pilots and pipeline for each of the last six quarters.",
+      "rationale": "A dated history makes the traction claims testable.",
+      "evidence_requested": [
+        "Quarterly KPI table"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 18.0
+    }
+  ],
+  "assessment": {
+    "conclusion": "INSUFFICIENT EVIDENCE",
+    "rationale": "The strongest evidence is Strong interest from enterprise customers (S3), classified L1 (interest evidence). There is too little dated, quantified evidence of commercial demand to judge the traction story. Score 6/100; commercial stage: Interest.",
+    "bottom_line": "The deck does not provide enough evidence to establish commercial demand; the strongest indicators are Strong interest from enterprise customers (S3); Growing rapidly with great feedback from… (S3). Obtain the evidence requested in the investor questions (qualification criteria) before forming a view on traction.",
+    "headline_claim_ids": [
+      "C01",
+      "C02"
+    ],
+    "evidence_shows": [
+      {
+        "key": "paying",
+        "label": "Confirmed paying demand",
+        "levels": [
+          5
+        ],
+        "summary": "NOT DISCLOSED: no claim establishes paying customers or recognized revenue.",
+        "claim_ids": []
+      },
+      {
+        "key": "commitments",
+        "label": "Paid pilots, orders & signed contracts",
+        "levels": [
+          4
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      },
+      {
+        "key": "validation",
+        "label": "Unpaid pilots, trials & identifiable usage",
+        "levels": [
+          3
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      },
+      {
+        "key": "intent",
+        "label": "LOIs, partnerships & qualified pipeline",
+        "levels": [
+          2
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      },
+      {
+        "key": "interest",
+        "label": "Users, downloads & stated pipeline",
+        "levels": [
+          1
+        ],
+        "summary": "Strong interest from enterprise customers (S3)",
+        "claim_ids": [
+          "C01"
+        ]
+      },
+      {
+        "key": "unsupported",
+        "label": "Unsupported or unclear claims",
+        "levels": [
+          0
+        ],
+        "summary": "1 claim(s): Growing rapidly with great feedback from… (S3)",
+        "claim_ids": [
+          "C02"
+        ]
+      }
+    ],
+    "key_findings": [
+      "No paying customers or recognized revenue are evidenced; the strongest evidence is Strong interest from enterprise customers (S3) (L1).",
+      "Non-revenue indicators (Strong interest from enterprise customers, Growing rapidly with…) show interest but not willingness to pay: Unqualified pipeline or discussions: no stage definitions, weighting or historical close…"
+    ],
+    "priority_issue_ids": []
+  },
+  "assumptions": [
+    "Reconciliation tolerance: within ±20% is CLEAR; beyond ×1.5 is a RED FLAG.",
+    "Two figures for the same metric and period differing by more than 5% are treated as inconsistent.",
+    "Pilots whose payment status is not stated are treated as unpaid; logos and 'customers include' lists are not treated as paying customers."
+  ],
+  "missing_information": [
+    "Revenue claimed: No revenue is claimed.",
+    "Paying customer count: NOT DISCLOSED",
+    "Funnel stage 'Qualified Opportunities': Not disclosed",
+    "Funnel stage 'LOIs / MOUs': Not disclosed",
+    "Funnel stage 'Pilots': Not disclosed",
+    "Funnel stage 'Paid Pilots': Not disclosed",
+    "Funnel stage 'Contracts': Not disclosed",
+    "Funnel stage 'Paying Customers': Not disclosed",
+    "Funnel stage 'Renewals / Expansion': Not disclosed"
+  ],
+  "warnings": [],
+  "quality_control": [
+    {
+      "name": "Adaptive text budget",
+      "passed": true,
+      "details": "Level 0 of 5: body 7.6 pt; 503 of 720 pt used."
+    },
+    {
+      "name": "PDF is exactly one page",
+      "passed": true,
+      "details": "1 page(s)."
+    },
+    {
+      "name": "US Letter page size",
+      "passed": true,
+      "details": "612 × 792 pt."
+    },
+    {
+      "name": "All text is readable",
+      "passed": true,
+      "details": "Smallest text 6.8 pt across 82 lines."
+    },
+    {
+      "name": "No clipped content",
+      "passed": true,
+      "details": "All text within page margins."
+    },
+    {
+      "name": "No overlapping text",
+      "passed": true,
+      "details": "No overlapping text lines."
+    },
+    {
+      "name": "Required report sections present",
+      "passed": true,
+      "details": "All sections present."
+    },
+    {
+      "name": "Fonts embedded",
+      "passed": true,
+      "details": "4 font(s): Helvetica, OpenSans-Bold, OpenSans-Regular, OpenSans-SemiBold."
+    }
+  ]
+}

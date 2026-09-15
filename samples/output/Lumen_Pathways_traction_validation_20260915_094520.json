@@ -1,0 +1,901 @@
+{
+  "generated_at": "2026-09-15T09:45:20.365510",
+  "analysis_date": "2026-09-15",
+  "engine": {
+    "name": "rules",
+    "model": null,
+    "notes": []
+  },
+  "document": {
+    "filename": "lumen_pathways_preseed.pdf",
+    "file_type": "pdf",
+    "sha256": "7ff9e7fae75156edfac0e4efebb7d7cc6e813008658c8ff20cb5baa5d022f15a",
+    "slide_count": 6,
+    "text_slide_count": 6,
+    "image_only_slides": [],
+    "ocr_slides": [],
+    "extraction_warnings": []
+  },
+  "company": {
+    "name": {
+      "value": "Lumen Pathways",
+      "slides": [
+        1
+      ],
+      "excerpt": "Lumen Pathways"
+    },
+    "sector": {
+      "value": "Healthcare / Digital Health",
+      "slides": [
+        1,
+        2,
+        3
+      ],
+      "excerpt": "(keyword inference)"
+    },
+    "stage": {
+      "value": "Pre-Seed",
+      "slides": [
+        1
+      ],
+      "excerpt": "Pre-Seed | lumenpathways.example"
+    },
+    "raise_amount": {
+      "value": "$1.5M",
+      "slides": [
+        6
+      ],
+      "excerpt": "We are pre-revenue and raising $1.5M pre-seed to convert pilots into paid contracts."
+    },
+    "business_model": {
+      "value": "B2C subscription / recurring",
+      "slides": [
+        5
+      ],
+      "excerpt": "(inferred from pricing and revenue wording)"
+    }
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "45,000 app downloads since launch",
+      "slide": 3,
+      "slides": [
+        3
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "downloads",
+      "metric_label": "Downloads / installs",
+      "value_text": "45,000",
+      "value": 45000.0,
+      "unit": "count",
+      "money_value": null,
+      "count_value": 45000.0,
+      "currency_assumed": false,
+      "time_period": "since launch",
+      "period_basis": "cumulative",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 3,
+          "excerpt": "45,000 app downloads since launch",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "users_registrations_downloads",
+      "category_label": "Users / registrations / downloads",
+      "evidence_level": 1,
+      "evidence_level_name": "Interest Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "Cumulative/registered figure; active users and retention NOT DISCLOSED.",
+      "missing_information": [
+        "Active users",
+        "Cohort retention",
+        "Paid conversion"
+      ],
+      "diligence_question": "Of the 45,000 downloads on slide 3, how many were active in the last 30 days, what are 30- and 90-day cohort retention, and how many pay?",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "Users/downloads/registrations",
+      "source": "rules",
+      "materiality": 8.0
+    },
+    {
+      "id": "C02",
+      "claim": "3,200 clinicians and patients on our waitlist for the clinician dashboard",
+      "slide": 3,
+      "slides": [
+        3
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "waitlist",
+      "metric_label": "Waitlist",
+      "value_text": "3,200",
+      "value": 3200.0,
+      "unit": "count",
+      "money_value": null,
+      "count_value": 3200.0,
+      "currency_assumed": false,
+      "time_period": "NOT DISCLOSED",
+      "period_basis": "not_disclosed",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 3,
+          "excerpt": "3,200 clinicians and patients on our waitlist for the clinician dashboard",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "users_registrations_downloads",
+      "category_label": "Users / registrations / downloads",
+      "evidence_level": 2,
+      "evidence_level_name": "Intent Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "Waitlist sign-ups carry no purchase commitment; conversion NOT DISCLOSED.",
+      "missing_information": [
+        "Active users",
+        "Cohort retention",
+        "Paid conversion"
+      ],
+      "diligence_question": "Of the 3,200 waitlist on slide 3, how many were active in the last 30 days, what are 30- and 90-day cohort retention, and how many pay?",
+      "confidence": "Low",
+      "assumptions": [],
+      "classification_basis": "Waitlist",
+      "source": "rules",
+      "materiality": 8.0
+    },
+    {
+      "id": "C03",
+      "claim": "Unpaid pilots with Cedar Valley Orthopedics and Riverside Sports Clinic",
+      "slide": 3,
+      "slides": [
+        3
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "pilots",
+      "metric_label": "Pilots / trials",
+      "value_text": "2 named",
+      "value": 2.0,
+      "unit": "count",
+      "money_value": null,
+      "count_value": 2.0,
+      "currency_assumed": false,
+      "time_period": "NOT DISCLOSED",
+      "period_basis": "not_disclosed",
+      "counterparties": [
+        "Cedar Valley Orthopedics",
+        "Riverside Sports Clinic"
+      ],
+      "supporting_evidence": [
+        {
+          "slide": 3,
+          "excerpt": "Unpaid pilots with Cedar Valley Orthopedics and Riverside Sports Clinic",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "unpaid_pilot",
+      "category_label": "Unpaid pilot / trial",
+      "evidence_level": 3,
+      "evidence_level_name": "Validation Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": null,
+      "missing_information": [
+        "Payment status",
+        "Success criteria and timeline",
+        "Conversion commitment"
+      ],
+      "diligence_question": "For the pilots/trials on slide 3 (Cedar Valley Orthopedics, Riverside Sports Clinic), which are paid, what are their start and end dates and success criteria, and which have committed to a paid contract?",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "Pilot described as unpaid/free",
+      "source": "rules",
+      "materiality": 10.0
+    },
+    {
+      "id": "C04",
+      "claim": "Signed LOI with Northgate Physical Therapy covering 12 clinic locations",
+      "slide": 3,
+      "slides": [
+        3
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "lois",
+      "metric_label": "LOIs / MOUs",
+      "value_text": "1 named",
+      "value": 1.0,
+      "unit": "count",
+      "money_value": null,
+      "count_value": 1.0,
+      "currency_assumed": false,
+      "time_period": "NOT DISCLOSED",
+      "period_basis": "not_disclosed",
+      "counterparties": [
+        "Northgate Physical Therapy"
+      ],
+      "supporting_evidence": [
+        {
+          "slide": 3,
+          "excerpt": "Signed LOI with Northgate Physical Therapy covering 12 clinic locations",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "loi_mou",
+      "category_label": "Letter of intent / MOU",
+      "evidence_level": 2,
+      "evidence_level_name": "Intent Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "LOIs/MOUs signal intent only; binding status, volumes and pricing NOT DISCLOSED.",
+      "missing_information": [
+        "Binding status",
+        "Stated volume / price",
+        "Conditions to conversion"
+      ],
+      "diligence_question": "Please share the LOIs/MOUs on slide 3 (Northgate Physical Therapy): are any binding, what volumes and prices do they state, and what must happen for them to convert into contracts?",
+      "confidence": "Medium",
+      "assumptions": [],
+      "classification_basis": "LOI/MOU",
+      "source": "rules",
+      "materiality": 10.0
+    },
+    {
+      "id": "C05",
+      "claim": "Partnership with a national pharmacy chain",
+      "slide": 3,
+      "slides": [
+        3
+      ],
+      "slide_title": "Traction",
+      "in_notes": false,
+      "metric": "partnerships",
+      "metric_label": "Partnerships",
+      "value_text": null,
+      "value": null,
+      "unit": null,
+      "money_value": null,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "NOT DISCLOSED",
+      "period_basis": "not_disclosed",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 3,
+          "excerpt": "Partnership with a national pharmacy chain",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "partnership_no_revenue",
+      "category_label": "Partnership without demonstrated revenue",
+      "evidence_level": 2,
+      "evidence_level_name": "Intent Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "No revenue, volume or commercial terms are attributed to the partnership.",
+      "missing_information": [
+        "Commercial terms",
+        "Revenue produced by the partnership",
+        "Quantified figure"
+      ],
+      "diligence_question": "What commercial terms govern the partnership(s) on slide 3, and what revenue or customer volume has each produced?",
+      "confidence": "Low",
+      "assumptions": [],
+      "classification_basis": "Partnership wording",
+      "source": "rules",
+      "materiality": 6.5
+    },
+    {
+      "id": "C06",
+      "claim": "Average session length of 11 minutes",
+      "slide": 4,
+      "slides": [
+        4
+      ],
+      "slide_title": "Engagement",
+      "in_notes": false,
+      "metric": "usage",
+      "metric_label": "Usage / engagement",
+      "value_text": "11 minutes",
+      "value": 11.0,
+      "unit": null,
+      "money_value": null,
+      "count_value": null,
+      "currency_assumed": false,
+      "time_period": "NOT DISCLOSED",
+      "period_basis": "not_disclosed",
+      "counterparties": [],
+      "supporting_evidence": [
+        {
+          "slide": 4,
+          "excerpt": "Average session length of 11 minutes",
+          "relation": "stated",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "category": "usage_engagement",
+      "category_label": "Usage and engagement",
+      "evidence_level": 1,
+      "evidence_level_name": "Interest Evidence",
+      "paying_demand": "NO",
+      "misleading_terminology": false,
+      "terminology_note": "Engagement statistic; link to retention or revenue NOT DISCLOSED.",
+      "missing_information": [
+        "Metric definition",
+        "Link to paid conversion or revenue",
+        "Quantified figure"
+      ],
+      "diligence_question": "How is the usage on slide 4 measured, and how has it translated into paid conversion or revenue?",
+      "confidence": "Low",
+      "assumptions": [],
+      "classification_basis": "Usage/engagement statistic",
+      "source": "rules",
+      "materiality": 5.5
+    }
+  ],
+  "supporting_metrics": [],
+  "forecasts": [
+    {
+      "slide": 5,
+      "excerpt": "We plan to charge clinics $400 per month per location",
+      "metric": "customers",
+      "value_text": "$400"
+    }
+  ],
+  "time_series": [],
+  "customer_evidence": {
+    "customer_counts": [],
+    "paying_customer_count": null,
+    "paying_customer_basis": "NOT DISCLOSED",
+    "named_counterparties": [
+      {
+        "name": "Cedar Valley Orthopedics",
+        "relationships": [
+          "pilot/trial"
+        ],
+        "slides": [
+          3
+        ],
+        "conflicting": false
+      },
+      {
+        "name": "Riverside Sports Clinic",
+        "relationships": [
+          "pilot/trial"
+        ],
+        "slides": [
+          3
+        ],
+        "conflicting": false
+      },
+      {
+        "name": "Northgate Physical Therapy",
+        "relationships": [
+          "LOI/MOU"
+        ],
+        "slides": [
+          3
+        ],
+        "conflicting": false
+      }
+    ],
+    "logo_slides": [],
+    "testimonials": [],
+    "concentration": "NOT DISCLOSED",
+    "concentration_slides": []
+  },
+  "revenue_evidence": {
+    "revenue_claimed": false,
+    "figures": [],
+    "quality_tests": [
+      {
+        "attribute": "Revenue claimed",
+        "status": "NOT DISCLOSED",
+        "detail": "No revenue is claimed; the deck describes the company as pre-revenue (slide 6).",
+        "slides": [
+          6
+        ]
+      }
+    ],
+    "reconciliations": [],
+    "annualized_revenue": null,
+    "annualized_basis": "NOT DISCLOSED",
+    "implied_acv": "NOT DISCLOSED"
+  },
+  "funnel": {
+    "stages": [
+      {
+        "name": "Leads",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Qualified Opportunities",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "LOIs / MOUs",
+        "count": 1.0,
+        "display": "1 named",
+        "basis": "named",
+        "slides": [
+          3
+        ],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Pilots",
+        "count": 2.0,
+        "display": "2 named",
+        "basis": "named",
+        "slides": [
+          3
+        ],
+        "conversion_from_previous": "Not comparable (later stage exceeds earlier stage; different cohorts or periods)"
+      },
+      {
+        "name": "Paid Pilots",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Contracts",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Paying Customers",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      },
+      {
+        "name": "Renewals / Expansion",
+        "count": null,
+        "display": "Not disclosed",
+        "basis": "not_disclosed",
+        "slides": [],
+        "conversion_from_previous": "Not disclosed"
+      }
+    ],
+    "stated_conversion_rates": [],
+    "notes": [
+      "2 of 8 funnel stages have a disclosed count; missing stages are shown as Not disclosed.",
+      "No two adjacent stages are disclosed, so no stage-to-stage conversion is calculated."
+    ]
+  },
+  "vanity_metrics": [
+    {
+      "claim_id": "C01",
+      "metric": "Downloads / installs",
+      "claimed": "45,000",
+      "slide": 3,
+      "strength": "WEAK",
+      "reason": "Cumulative/registered figure without active-user or retention data; it does not show continued use or willingness to pay."
+    },
+    {
+      "claim_id": "C02",
+      "metric": "Waitlist",
+      "claimed": "3,200",
+      "slide": 3,
+      "strength": "WEAK",
+      "reason": "Waitlist sign-ups cost the prospect nothing; no deposit, pre-order or conversion data is given."
+    },
+    {
+      "claim_id": "C04",
+      "metric": "LOIs / MOUs",
+      "claimed": "1 named",
+      "slide": 3,
+      "strength": "MODERATE",
+      "reason": "Named counterparties with stated value/volume: meaningful intent for a pre-revenue company, but non-binding."
+    },
+    {
+      "claim_id": "C05",
+      "metric": "Partnerships",
+      "claimed": "Partnership with a national pharmacy chain",
+      "slide": 3,
+      "strength": "WEAK",
+      "reason": "Unnamed partnerships without commercial terms or revenue."
+    },
+    {
+      "claim_id": "C06",
+      "metric": "Usage / engagement",
+      "claimed": "11 minutes",
+      "slide": 4,
+      "strength": "WEAK",
+      "reason": "Engagement statistic without a link to retention, conversion or revenue."
+    }
+  ],
+  "consistency_issues": [
+    {
+      "id": "I01",
+      "status": "VERIFY",
+      "check": "Undated traction claims",
+      "title": "3 material figure(s) without a date (S3)",
+      "detail": "Undated: 3,200 waitlist (S3); 2 named pilots/trials (S3); 1 named LOIs/MOUs (S3). Without dates, figures cannot be placed in time or compared.",
+      "slides": [
+        3
+      ],
+      "claim_ids": [
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "evidence": [
+        {
+          "slide": 3,
+          "excerpt": "3,200 clinicians and patients on our waitlist for the clinician dashboard",
+          "relation": "context",
+          "note": null,
+          "in_notes": false
+        },
+        {
+          "slide": 3,
+          "excerpt": "Unpaid pilots with Cedar Valley Orthopedics and Riverside Sports Clinic",
+          "relation": "context",
+          "note": null,
+          "in_notes": false
+        },
+        {
+          "slide": 3,
+          "excerpt": "Signed LOI with Northgate Physical Therapy covering 12 clinic locations",
+          "relation": "context",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "question": "As of what date is each traction figure on slide 3 measured?"
+    },
+    {
+      "id": "I02",
+      "status": "VERIFY",
+      "check": "Cumulative metrics presented as current",
+      "title": "45,000 downloads with no active-user figure",
+      "detail": "User, download or registration totals are shown without monthly active users or retention, so current usage is unknown.",
+      "slides": [
+        3
+      ],
+      "claim_ids": [
+        "C01"
+      ],
+      "evidence": [
+        {
+          "slide": 3,
+          "excerpt": "45,000 app downloads since launch",
+          "relation": "context",
+          "note": null,
+          "in_notes": false
+        }
+      ],
+      "question": "The 45,000 downloads / installs on slide 3 appear cumulative; how many were active in the last 30 days, and what is 90-day retention?"
+    }
+  ],
+  "score": {
+    "total": 18,
+    "components": [
+      {
+        "key": "paying_demand",
+        "name": "Paying Demand",
+        "score": 3,
+        "max_score": 25,
+        "evidence": [
+          "L3 evidence only: 2 named pilots/trials (S3)"
+        ],
+        "reasoning": "Only unpaid pilots, trials or usage are evidenced; no payment."
+      },
+      {
+        "key": "revenue_quality",
+        "name": "Revenue Quality",
+        "score": 0,
+        "max_score": 20,
+        "evidence": [
+          "No revenue figures in the deck"
+        ],
+        "reasoning": "Nothing to assess; missing revenue information earns no points."
+      },
+      {
+        "key": "customer_validation",
+        "name": "Customer Validation",
+        "score": 2,
+        "max_score": 15,
+        "evidence": [
+          "Pilots/usage at identifiable organizations: 2 named pilots/trials (S3)",
+          "Named LOI counterparties"
+        ],
+        "reasoning": "Credit for identifiable customers whose relationship is stated; logos without a relationship earn nothing."
+      },
+      {
+        "key": "retention",
+        "name": "Retention / Repeat Behavior",
+        "score": 0,
+        "max_score": 10,
+        "evidence": [],
+        "reasoning": "No retention, churn, renewal or repeat-purchase data is disclosed."
+      },
+      {
+        "key": "growth",
+        "name": "Growth Evidence",
+        "score": 0,
+        "max_score": 10,
+        "evidence": [],
+        "reasoning": "No growth evidence with values over time."
+      },
+      {
+        "key": "evidence_quality",
+        "name": "Evidence Quality",
+        "score": 5,
+        "max_score": 10,
+        "evidence": [
+          "5 material claims: 1 dated, 4 quantified, 0 unsupported (L0)"
+        ],
+        "reasoning": "Share of material claims that are dated, quantified and corroborated or named, less unsupported claims."
+      },
+      {
+        "key": "consistency",
+        "name": "Claim Consistency",
+        "score": 8,
+        "max_score": 10,
+        "evidence": [
+          "0 red flag(s), 2 verification item(s), 0 clear check(s)"
+        ],
+        "reasoning": "Starts at 10; -4 per red flag, -1 per verification item (max -5)."
+      }
+    ],
+    "stage": "Pilot",
+    "stage_rationale": "Pilots, orders or signed contracts are evidenced, without recognized revenue."
+  },
+  "diligence_questions": [
+    {
+      "rank": 1,
+      "question": "As of what date is each traction figure on slide 3 measured?",
+      "rationale": "VERIFY: 3 material figure(s) without a date (S3)",
+      "evidence_requested": [
+        "Dated KPI table"
+      ],
+      "slides": [
+        3
+      ],
+      "related_ids": [
+        "I01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "priority": 70.0
+    },
+    {
+      "rank": 2,
+      "question": "The 45,000 downloads / installs on slide 3 appear cumulative; how many were active in the last 30 days, and what is 90-day retention?",
+      "rationale": "VERIFY: 45,000 downloads with no active-user figure",
+      "evidence_requested": [
+        "Monthly active users",
+        "Cohort retention"
+      ],
+      "slides": [
+        3
+      ],
+      "related_ids": [
+        "I02",
+        "C01"
+      ],
+      "priority": 67.9
+    },
+    {
+      "rank": 3,
+      "question": "What commercial terms govern the partnership(s) on slide 3, and what revenue or customer volume has each produced?",
+      "rationale": "Headline claim classified as L2 partnership without demonstrated revenue (confidence low).",
+      "evidence_requested": [
+        "Commercial terms",
+        "Revenue produced by the partnership",
+        "Quantified figure"
+      ],
+      "slides": [
+        3
+      ],
+      "related_ids": [
+        "C05"
+      ],
+      "priority": 61.5
+    },
+    {
+      "rank": 4,
+      "question": "Beyond the deck, what evidence of willingness to pay exists (paid pilots, purchase orders, deposits or signed LOIs with pricing), and can you share the documents?",
+      "rationale": "No paying demand or commercial commitment is evidenced in the deck.",
+      "evidence_requested": [
+        "Paid pilot agreements",
+        "Signed LOIs",
+        "Purchase orders"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 58.0
+    },
+    {
+      "rank": 5,
+      "question": "What are the success criteria, timelines and pricing for converting each pilot into a paid production contract, and how many pilots have converted to date?",
+      "rationale": "Pilot-to-paid conversion is the key unproven step.",
+      "evidence_requested": [
+        "Pilot agreements",
+        "Conversion history"
+      ],
+      "slides": [],
+      "related_ids": [],
+      "priority": 27.0
+    }
+  ],
+  "assessment": {
+    "conclusion": "TRACTION REQUIRES VERIFICATION",
+    "rationale": "The strongest evidence is 2 named pilots/trials (S3), classified L3 (validation evidence). Key support is missing (no revenue or paying customers) and 2 item(s) need verification. Score 18/100; commercial stage: Pilot.",
+    "bottom_line": "The deck points to 2 named pilots/trials (S3), but the supporting detail is incomplete. The traction story is plausible at the pilot stage only once the evidence requested in the investor questions (dated KPI table) has been reviewed.",
+    "headline_claim_ids": [
+      "C03",
+      "C04",
+      "C01",
+      "C02",
+      "C05"
+    ],
+    "evidence_shows": [
+      {
+        "key": "paying",
+        "label": "Confirmed paying demand",
+        "levels": [
+          5
+        ],
+        "summary": "NOT DISCLOSED: no claim establishes paying customers or recognized revenue.",
+        "claim_ids": []
+      },
+      {
+        "key": "commitments",
+        "label": "Paid pilots, orders & signed contracts",
+        "levels": [
+          4
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      },
+      {
+        "key": "validation",
+        "label": "Unpaid pilots, trials & identifiable usage",
+        "levels": [
+          3
+        ],
+        "summary": "2 named pilots/trials (S3)",
+        "claim_ids": [
+          "C03"
+        ]
+      },
+      {
+        "key": "intent",
+        "label": "LOIs, partnerships & qualified pipeline",
+        "levels": [
+          2
+        ],
+        "summary": "1 named LOIs/MOUs (S3); 3,200 waitlist (S3); Partnership with a national pharmacy chain (S3)",
+        "claim_ids": [
+          "C04",
+          "C02",
+          "C05"
+        ]
+      },
+      {
+        "key": "interest",
+        "label": "Users, downloads & stated pipeline",
+        "levels": [
+          1
+        ],
+        "summary": "45,000 downloads (S3); 11 minutes usage (S4)",
+        "claim_ids": [
+          "C01",
+          "C06"
+        ]
+      },
+      {
+        "key": "unsupported",
+        "label": "Unsupported or unclear claims",
+        "levels": [
+          0
+        ],
+        "summary": "None claimed.",
+        "claim_ids": []
+      }
+    ],
+    "key_findings": [
+      "No paying customers or recognized revenue are evidenced; the strongest evidence is 2 named pilots/trials (S3) (L3).",
+      "Non-revenue indicators (45,000 downloads, 3,200 waitlist) show interest but not willingness to pay: Cumulative/registered figure without active-user or retention data…"
+    ],
+    "priority_issue_ids": [
+      "I01",
+      "I02"
+    ]
+  },
+  "assumptions": [
+    "Reconciliation tolerance: within ±20% is CLEAR; beyond ×1.5 is a RED FLAG.",
+    "Two figures for the same metric and period differing by more than 5% are treated as inconsistent.",
+    "Pilots whose payment status is not stated are treated as unpaid; logos and 'customers include' lists are not treated as paying customers."
+  ],
+  "missing_information": [
+    "Revenue claimed: No revenue is claimed; the deck describes the company as pre-revenue (slide 6).",
+    "Paying customer count: NOT DISCLOSED",
+    "Funnel stage 'Leads': Not disclosed",
+    "Funnel stage 'Qualified Opportunities': Not disclosed",
+    "Funnel stage 'Paid Pilots': Not disclosed",
+    "Funnel stage 'Contracts': Not disclosed",
+    "Funnel stage 'Paying Customers': Not disclosed",
+    "Funnel stage 'Renewals / Expansion': Not disclosed"
+  ],
+  "warnings": [],
+  "quality_control": [
+    {
+      "name": "Adaptive text budget",
+      "passed": true,
+      "details": "Level 0 of 5: body 7.6 pt; 611 of 720 pt used."
+    },
+    {
+      "name": "PDF is exactly one page",
+      "passed": true,
+      "details": "1 page(s)."
+    },
+    {
+      "name": "US Letter page size",
+      "passed": true,
+      "details": "612 × 792 pt."
+    },
+    {
+      "name": "All text is readable",
+      "passed": true,
+      "details": "Smallest text 6.8 pt across 122 lines."
+    },
+    {
+      "name": "No clipped content",
+      "passed": true,
+      "details": "All text within page margins."
+    },
+    {
+      "name": "No overlapping text",
+      "passed": true,
+      "details": "No overlapping text lines."
+    },
+    {
+      "name": "Required report sections present",
+      "passed": true,
+      "details": "All sections present."
+    },
+    {
+      "name": "Fonts embedded",
+      "passed": true,
+      "details": "4 font(s): Helvetica, OpenSans-Bold, OpenSans-Regular, OpenSans-SemiBold."
+    }
+  ]
+}

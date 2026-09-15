@@ -1,0 +1,15 @@
+# Never upload local secrets or generated artefacts.
+# ANTHROPIC_API_KEY (and TV_APP_PASSWORD, if used) belong in Railway service variables.
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+logs/
+tests/
+samples/
+templates/*.png
