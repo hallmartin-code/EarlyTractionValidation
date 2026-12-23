@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 
-from traction_validation.analysis.describe import claim_brief, join_briefs
-from traction_validation.analysis.numbers import fmt_money
+from traction_validation.analysis.describe import METRIC_NOUNS, claim_brief, join_briefs
+from traction_validation.analysis.numbers import fmt_count, fmt_money
 from traction_validation.analysis.consistency import OVERSTATEMENT_CHECKS
 from traction_validation.analysis.scoring import material_claims
 from traction_validation.extractors.base import DeckDocument
@@ -86,8 +87,16 @@ def _conclusion(claims: list[TractionClaim], issues: list[ConsistencyIssue], sco
     return Conclusion.REQUIRES_VERIFICATION
 
 
+def _year(claim: TractionClaim) -> int | None:
+    years = re.findall(r"(?:19|20)\d{2}", claim.time_period)
+    return int(years[-1]) if years else None
+
+
 def _strongest(claims: list[TractionClaim]) -> TractionClaim | None:
-    return max(claims, key=lambda c: (c.evidence_level, c.paying_demand == "YES", c.confidence == Confidence.HIGH, c.materiality), default=None)
+    """Highest evidence level; among equals, the latest figure (a prior year's ARR is not the headline), then confidence."""
+    latest = {m: max((y for c in claims if c.metric == m for y in [_year(c)] if y), default=None) for m in {c.metric for c in claims}}
+    return max(claims, key=lambda c: (c.evidence_level, c.paying_demand == "YES", not (_year(c) and _year(c) < (latest[c.metric] or 0)),
+                                      c.confidence == Confidence.HIGH, c.materiality), default=None)
 
 
 def _rationale(conclusion: Conclusion, claims: list[TractionClaim], issues: list[ConsistencyIssue], score: TractionScore,
@@ -165,6 +174,66 @@ def _key_findings(claims: list[TractionClaim], headline: list[TractionClaim], cu
     return [shorten(f, 230) for f in findings[:5]]
 
 
+def _slides(claims: list[TractionClaim]) -> str:
+    return "S" + ", S".join(str(s) for s in sorted({s for c in claims for s in (c.slides or [c.slide])})[:4])
+
+
+def _strengths(claims: list[TractionClaim], customers: CustomerEvidence, issues: list[ConsistencyIssue], score: TractionScore) -> list[str]:
+    """What the evidence does establish: paying demand, customer counts, retention, growth and figures that reconcile.
+    Claims implicated in a red flag are never listed."""
+    red_ids = {cid for i in issues if i.status == IssueStatus.RED_FLAG for cid in i.claim_ids}
+    sound = [c for c in claims if c.id not in red_ids and c.evidence_level >= 4 and c.paying_demand != "NO"]
+    strengths: list[str] = []
+
+    revenue = sorted([c for c in sound if c.metric in {"arr", "mrr", "revenue"} and c.evidence_level == 5 and c.money_value],
+                     key=lambda c: (c.metric not in {"arr", "mrr"}, -(c.money_value or 0)))
+    if revenue:
+        top = revenue[0]
+        same = [c for c in revenue if c.metric == top.metric and c.money_value == top.money_value]
+        strengths.append(f"Recurring revenue: {top.value_text} {METRIC_NOUNS.get(top.metric, top.metric_label)} ({_slides(same)})."
+                         if top.metric in {"arr", "mrr"} else f"Revenue: {claim_brief(top, with_slide=False)} ({_slides(same)}).")
+
+    payers = sorted([c for c in sound if c.metric == "paying_customers" and c.count_value], key=lambda c: -(c.count_value or 0))
+    if payers:
+        p = payers[0]
+        noun = re.search(r"\b(?:paying|paid)\s+(?:[\w-]+\s+)?[A-Za-z-]+", p.claim)
+        strengths.append(f"{fmt_count(p.count_value)} {noun.group(0) if noun else 'paying customers'} ({_slides([p])}).")
+    elif customers.paying_customer_count and "Stated" in customers.paying_customer_basis:
+        strengths.append(f"{customers.paying_customer_count} paying customers ({customers.paying_customer_basis.lower()}).")
+
+    named = sorted({n for c in sound if c.category in PAYING for n in c.counterparties})
+    if named:
+        strengths.append(f"Named paying customers: {', '.join(named[:4])}{' +' + str(len(named) - 4) if len(named) > 4 else ''}.")
+
+    for c in sorted([c for c in sound if c.metric == "revenue_retention" and c.unit == "percent" and c.value], key=lambda c: -(c.value or 0))[:1]:
+        net = bool(re.search(r"\bNRR|NDR|net\s+(?:revenue|dollar)", c.claim, re.I))
+        if c.value >= (100 if net else 85):
+            strengths.append(f"{c.value_text} {'net revenue retention' if net else 'retention'} ({_slides([c])})"
+                             + (": existing customers expand their spend." if net and c.value > 100 else "."))
+    for c in [c for c in sound if c.metric == "churn" and c.unit == "percent" and c.value is not None and c.value <= 10][:1]:
+        strengths.append(f"Low churn: {shorten(c.claim, 70).rstrip('.')} ({_slides([c])}).")
+
+    dated = sorted([(int(m.group(0)), c) for c in sound if c.metric in {"arr", "mrr"} and c.money_value
+                    for m in [re.search(r"(?:19|20)\d{2}", c.time_period)] if m], key=lambda t: t[0])
+    if len(dated) >= 2 and dated[-1][0] > dated[0][0] and dated[-1][1].money_value > dated[0][1].money_value:  # type: ignore[operator]
+        (y0, first), (y1, last) = dated[0], dated[-1]
+        strengths.append(f"{METRIC_NOUNS[last.metric]} grew {last.money_value / first.money_value:.1f}× from {first.value_text} ({y0}) "  # type: ignore[operator]
+                         f"to {last.value_text} ({y1}) ({_slides([first, last])}).")
+    else:
+        growth = next((c for c in score.components if c.key == "growth"), None)
+        if growth and growth.score >= 6 and growth.evidence:
+            strengths.append(f"Growth with starting values: {shorten(growth.evidence[0], 100)}.")
+
+    for issue in issues:
+        if issue.status == IssueStatus.CLEAR and issue.check in {"ARR reconciliation", "MRR/ARR reconciliation"}:
+            strengths.append(f"{issue.title}: {shorten(issue.detail, 120)}")
+            break
+    commitments = [c for c in sound if c.evidence_level == 4]
+    if commitments and len(strengths) < 5:
+        strengths.append(f"Commercial commitments: {join_briefs(commitments, 2)}.")
+    return [shorten(s, 200) for s in strengths[:6]]
+
+
 def _briefs(claims: list[TractionClaim], limit: int = 2) -> str:
     return join_briefs(claims, limit, show_more=False)
 
@@ -219,6 +288,7 @@ def build_assessment(claims: list[TractionClaim], customers: CustomerEvidence, r
         evidence_shows=_buckets(claims),
         key_findings=_key_findings(claims, headline, customers, revenue, issues, vanity, score),
         priority_issue_ids=[i.id for i in priority[:6]],
+        strengths=_strengths(claims, customers, issues, score),
     )
 
 

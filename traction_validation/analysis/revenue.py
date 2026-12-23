@@ -20,7 +20,7 @@ C = ClaimCategory
 REVENUE_SERIES_RE = re.compile(r"\b(?:revenue|ARR|MRR|sales|bookings)\b", re.I)
 GROWTH_BASE_RE = re.compile(r"\bfrom\b.{0,40}\bto\b|\bup\s+from\b|\bcompared\s+(?:to|with)\b|\bvs\.?\b|\b(?:twelve|12)\s+months\s+(?:earlier|ago|prior)\b"
                             r"|\ba\s+year\s+(?:ago|earlier)\b|\bprior\s+year\b|\blast\s+year\b", re.I)
-PER_UNIT_RE = re.compile(r"\bper\s+(seat|user|location|site|bed|provider|license|unit|device|student|member|employee|vehicle|store|facility|door)\b"
+PER_UNIT_RE = re.compile(r"\bper[\s-]+(seat|user|location|site|bed|provider|license|unit|device|student|member|employee|vehicle|store|facility|door|acre|hectare|field|head|animal|truck)\b"
                          r"|/\s?(seat|user|location|site|unit|device|student|member)\b", re.I)
 MONTHLY_RE = re.compile(r"\bper\s+month\b|/\s?mo(?:nth)?\b|\bmonthly\b|\ba\s+month\b|\bMRR\b", re.I)
 ANNUAL_RE = re.compile(r"\bper\s+year\b|/\s?(?:yr|year)\b|\bannual(?:ly)?\b|\bACV\b|\ba\s+year\b|\bper\s+annum\b|average\s+contract\s+value", re.I)
@@ -259,7 +259,7 @@ def build_revenue_evidence(claims: list[TractionClaim], supporting: list[Support
     else:
         tests.append(_status("Paying customer count", "NOT DISCLOSED", "No count of paying customers."))
 
-    stated_acv = [m for m in supporting if m.key == "pricing" and re.search(r"\b(?:ACV|average\s+(?:contract|deal|order|revenue)|ARPA|ARPU|ASP)\b", m.excerpt, re.I)]
+    stated_acv = [m for m in supporting if m.key == "pricing" and re.search(r"\b(?:ACV|average\s+(?:annual\s+|yearly\s+)?(?:contract|deal|order|revenue)|ARPA|ARPU|ASP)\b", m.excerpt, re.I)]
     if stated_acv:
         tests.append(_status("Average contract / customer value", "DISCLOSED", stated_acv[0].excerpt[:120], [m.slide for m in stated_acv]))
     elif evidence.implied_acv != NOT_DISCLOSED:

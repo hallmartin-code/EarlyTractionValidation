@@ -11,7 +11,7 @@ from datetime import date
 from itertools import combinations
 
 from traction_validation.analysis import lexicon as lx
-from traction_validation.analysis.claims import ClaimExtraction
+from traction_validation.analysis.claims import ClaimExtraction, forecast_split, is_context_only
 from traction_validation.analysis.describe import claim_brief
 from traction_validation.analysis.numbers import CUMULATIVE_RE, find_count, find_money, find_percents, fmt_count, fmt_money
 from traction_validation.config import Thresholds
@@ -51,9 +51,31 @@ def _period_key(claim: TractionClaim, today: date) -> str:
     return ((quarter.group(1).upper() + " ") if quarter else "") + (years[-1] if years else claim.time_period.lower())
 
 
+HISTORICAL_RE = re.compile(r"\b(?:up\s+from|from\s+\$|last\s+year|prior\s+year|previous\s+year|a\s+year\s+(?:ago|earlier)|year[- ]ago|previously"
+                           r"|was\s+\$|at\s+(?:the\s+)?(?:start|end)\s+of\s+last)\b", re.I)
+
+
+def _explicitly_dated(claim: TractionClaim) -> bool:
+    return claim.time_period != NOT_DISCLOSED and "slide-level" not in claim.time_period
+
+
+def _comparable_figure(claim: TractionClaim, today: date) -> bool:
+    """A revenue figure that describes the company's own actual revenue (not a market estimate, target or prior-period base)."""
+    if is_context_only(claim.claim, claim.slide_title):
+        return False
+    current, forward = forecast_split(claim.claim, claim.slide_title, today)
+    if current is None:
+        return False
+    money = find_money(claim.claim)
+    if HISTORICAL_RE.search(claim.claim) and len(money) == 1:
+        return False  # "up from $290K last year" on its own is the prior-period base, not a second current figure
+    return True
+
+
 def _check_revenue_figures(claims: list[TractionClaim], issues: _Issues, thresholds: Thresholds, today: date) -> None:
     figures = [c for c in claims if c.metric in {"arr", "mrr", "revenue"} and c.money_value
-               and c.category not in {C.LOI_MOU, C.QUALIFIED_PIPELINE, C.UNQUALIFIED_PIPELINE, C.SIGNED_CONTRACT}]
+               and c.category not in {C.LOI_MOU, C.QUALIFIED_PIPELINE, C.UNQUALIFIED_PIPELINE, C.SIGNED_CONTRACT}
+               and _comparable_figure(c, today)]
     groups: dict[tuple[str, str], list[TractionClaim]] = {}
     for claim in figures:
         groups.setdefault((claim.metric, _period_key(claim, today)), []).append(claim)
@@ -61,17 +83,26 @@ def _check_revenue_figures(claims: list[TractionClaim], issues: _Issues, thresho
     for (metric, period), group in groups.items():
         if metric == "revenue" and period == "undated":
             continue
-        for a, b in combinations(group, 2):
-            if a.slide == b.slide and a.claim == b.claim:
+        # Compare every figure with the period's anchor (dated, most material) rather than every pair: one mismatching figure is
+        # one issue, not one per other figure.
+        anchor = max(group, key=lambda c: (_explicitly_dated(c), c.materiality, -c.slide))
+        reported: set[float] = set()
+        for other in group:
+            if other is anchor or (other.slide == anchor.slide and other.claim == anchor.claim) or other.money_value in reported:
                 continue
+            a, b = sorted([anchor, other], key=lambda c: c.slide)
             diff = abs(a.money_value - b.money_value) / max(a.money_value, b.money_value)  # type: ignore[operator]
             if diff <= thresholds.figure_mismatch:
                 continue
+            reported.add(other.money_value)  # type: ignore[arg-type]
             label = metric.upper() if metric != "revenue" else f"revenue ({period})"
-            status = IssueStatus.RED_FLAG if diff > 0.15 else IssueStatus.VERIFY
+            same_basis = _explicitly_dated(a) == _explicitly_dated(b)  # both dated, or both presented as current without a date
+            status = IssueStatus.RED_FLAG if diff > 0.15 and same_basis else IssueStatus.VERIFY
+            reason = ("." if status == IssueStatus.RED_FLAG else
+                      "; this may be rounding or a timing difference." if diff <= 0.15 else
+                      "; only one figure is dated, so they may refer to different periods.")
             issues.add(status, "Different revenue figures", f"{label} stated as {a.value_text} (S{a.slide}) and {b.value_text} (S{b.slide})",
-                       f"The deck gives two {label} figures {diff:.0%} apart for the same period"
-                       + ("; this may be rounding or a timing difference." if status == IssueStatus.VERIFY else "."),
+                       f"The deck gives two {label} figures {diff:.0%} apart for the same period" + reason,
                        [a, b], question=(f"Please reconcile the {a.value_text} {label} on slide {a.slide} with the {b.value_text} on slide "
                                          f"{b.slide}: which is current, what period does each cover, and how is each calculated?"))
             flagged = True
@@ -246,6 +277,7 @@ def _check_undated(claims: list[TractionClaim], issues: _Issues) -> None:
 
 
 def _check_forecast_blending(claims: list[TractionClaim], extraction: ClaimExtraction, issues: _Issues) -> None:
+    labeled_slides: set[int] = set()
     for series in extraction.time_series:
         actual = [p for p in series.points if not p.is_forecast]
         forecast = [p for p in series.points if p.is_forecast]
@@ -253,10 +285,13 @@ def _check_forecast_blending(claims: list[TractionClaim], extraction: ClaimExtra
             continue
         related = [c for c in claims if c.slide == series.slide]
         if series.labeled_forecast:
-            issues.add(IssueStatus.VERIFY, "Forecast blended with historical", f"Actuals and labeled projections in one series (S{series.slide})",
-                       f"'{series.label}' combines {len(actual)} actual and {len(forecast)} projected periods ({', '.join(p.period for p in forecast[:3])}).",
-                       related, [series.slide],
-                       question=f"In the '{series.label}' series on slide {series.slide}, which values come from management accounts and which are projections?")
+            # Projections in their own, labeled columns are not presented as traction; only unlabeled future periods are a problem.
+            if series.slide not in labeled_slides:
+                labeled_slides.add(series.slide)
+                issues.add(IssueStatus.CLEAR, "Forecast blended with historical", f"Projections labeled separately from actuals (S{series.slide})",
+                           f"'{series.label}' shows {len(actual)} actual and {len(forecast)} projected periods "
+                           f"({', '.join(p.period for p in forecast[:3])}); the projected periods are labeled and are not scored as traction.",
+                           related, [series.slide])
         else:
             issues.add(IssueStatus.RED_FLAG, "Forecast blended with historical", f"Future periods shown as if actual (S{series.slide})",
                        f"'{series.label}' includes future periods ({', '.join(p.period for p in forecast[:3])}) without a projection label.",

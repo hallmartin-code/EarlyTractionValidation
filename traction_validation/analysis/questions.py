@@ -24,6 +24,9 @@ def claim_question(claim: TractionClaim) -> str:
                     "subscription revenue from pilots, services and one-time fees.")
         if claim.metric in {"revenue_retention", "churn", "expansion"}:
             return f"Please provide cohort-level gross and net revenue retention and logo churn supporting the {v or noun} on slide {s}."
+        if claim.metric == "revenue" or claim.unit == "usd":
+            return (f"Please provide monthly recognized revenue behind the {v or noun} {noun} on slide {s}, by customer, separating "
+                    "subscription revenue from pilots, services and one-time fees.")
         return (f"Of the {v or ''} customers on slide {s}{who}, how many are paying today, and what is each one's annual contract "
                 "value and renewal date?").replace("the  customers", "the customers")
     if cat == C.ONE_TIME_PAYING_CUSTOMERS:

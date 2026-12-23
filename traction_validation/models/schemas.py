@@ -366,6 +366,7 @@ class FinalAssessment(BaseModel):
     evidence_shows: list[EvidenceBucket] = Field(default_factory=list)
     key_findings: list[str] = Field(default_factory=list)
     priority_issue_ids: list[str] = Field(default_factory=list)
+    strengths: list[str] = Field(default_factory=list)   # evidence that holds up (not implicated in any red flag)
 
 
 class EngineInfo(BaseModel):

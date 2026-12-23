@@ -38,7 +38,8 @@ TRANSACTIONAL_RE = rx(r"\b(?:units?\s+sold|per\s+unit|one-time|hardware|devices?
 FORECAST_RE = rx(r"\b(?:project(?:ed|ions?)|forecast(?:ed|s)?|expect(?:ed|s|ing)?|anticipat\w+|target(?:s|ed|ing)?|goals?|plan(?:s|ned|ning)?\s+to"
                  r"|budget(?:ed)?|pro[- ]forma|outlook|will\s+(?:reach|generate|hit|achieve|be|sign|close|launch|grow|exceed|deliver|convert)"
                  r"|on\s+track\s+to|aim(?:s|ing)?\s+to|seek(?:s|ing)?\s+to|intend\w*|roadmap|next\s+(?:year|12\s+months|18\s+months)"
-                 r"|future|potential\s+to|path\s+to|scal(?:e|ing)\s+to)\b")
+                 r"|future|potential\s+to|path\s+to|scal(?:e|ing)\s+to|break[- ]?even\s+(?:at|point|by|in|around|of)|takes?\s+(?:the\s+company|us)\s+to"
+                 r"|to\s+reach|reach\s+(?:Series\s+[A-E]|profitability))\b")
 ACHIEVEMENT_RE = rx(r"\b(?:signed|closed|achieved|reached|generated|grew|have|has|had|currently|today|now|to\s+date|completed|launched|live"
                     r"|secured|won|delivered|sold|shipped|booked|onboarded|converted|was|were|did|exceeded|surpassed|serving|serve[sd]?"
                     r"|processed|recorded|posted|collected|as\s+of)\b")
@@ -46,7 +47,10 @@ FORECAST_TITLE_RE = rx(r"\b(?:projections?|forecasts?|financial\s+plan|financial
                        r"|next\s+steps|future|vision|exit|milestones?\s+ahead|5[- ]year|five[- ]year|budget)\b")
 MARKET_RE = rx(r"\b(?:TAM|SAM|SOM|market\s+size|addressable|market\s+(?:opportunity|is|of|worth|valued|value|expected)|industry"
                r"|CAGR|globally|worldwide|population|prevalence|according\s+to|source:|statista|gartner|mckinsey|forrester|idc|cdc|census)\b")
-MARKET_TITLE_RE = rx(r"(?<!to-)(?<!to\s)\b(?:market|problem|opportunity|competition|competitive|competitors|landscape|why\s+now|industry|trends?|macro)\b")
+# Market-sizing wording strong enough that revenue terms near it ("SOM: $19M ARR") describe the market, not the company.
+MARKET_SIZING_RE = rx(r"\b(?:TAM|SAM|SOM|market\s+size|market\s+sizing|(?:total\s+|serviceable\s+)?addressable(?:\s+market)?|serviceable\s+(?:available\s+|obtainable\s+)?market"
+                      r"|obtainable\s+market|market\s+(?:opportunity|is\s+worth|of\s+\$|worth|valued)|\$[\d.,]+\s?[KMB]n?\s+(?:market|opportunity))\b")
+MARKET_TITLE_RE =rx(r"(?<!to-)(?<!to\s)\b(?:market|problem|opportunity|competition|competitive|competitors|landscape|why\s+now|industry|trends?|macro)\b")
 SKIP_TITLE_RE = rx(r"\b(?:team|leadership|founders?|management|advisors?|advisory|board|investors?|cap\s+table|disclaimer|legal"
                    r"|forward[- ]looking|contact|thank\s+you|appendix\s*$|q\s?&\s?a)\b")
 FIRST_PERSON_RE = re.compile(r"\b(?:[Ww]e|[Oo]ur|us|[Ww]e've|[Ww]e're|[Oo]urs|WE|OUR)\b")  # case-sensitive "us" so "the US" is not first person
@@ -97,9 +101,9 @@ RULES: list[MetricRule] = [
     MetricRule("expansion", "Expansion revenue", rx(r"\bexpansion\s+(?:revenue|rate|ARR)\b|\bupsell\w*\b|\bnet\s+expansion\b|\b(?:customers?|accounts?|clients?)\s+(?:have\s+)?expanded\b"
                                                   r"|\bexpanded\s+(?:their\s+)?(?:contracts?|deployments?|seats|licenses|spend)\b|\bland[- ]and[- ]expand\b"), materiality=5),
     MetricRule("churn", "Churn", rx(r"\bchurn\b|\battrition\b"), materiality=5),
-    MetricRule("paying_customers", "Paying customers", rx(r"\bpaying\s+(?:customers?|clients?|users|subscribers|accounts|members|organi[sz]ations|brands|schools|hospitals|clinics)\b"
+    MetricRule("paying_customers", "Paying customers", rx(rf"\bpaying\s+(?:[\w-]+\s+)?(?:{ENTITY_NOUNS}|users|subscribers|members|patients|households|families)\b"
                                                         r"|\bpaid\s+(?:customers?|subscribers|users|accounts|members|subscriptions|seats|licenses)\b|\bcustomers?\s+(?:paying|under\s+contract)\b"),
-               count_nouns=r"(?:paying|paid)\s+(?:[\w-]+\s+)?(?:customers?|clients?|users|subscribers|accounts|members|organi[sz]ations|brands|schools|hospitals|clinics|seats|licenses|subscriptions)",
+               count_nouns=rf"(?:paying|paid)\s+(?:[\w-]+\s+)?(?:{ENTITY_NOUNS}|users|subscribers|members|patients|households|families|seats|licenses|subscriptions)",
                materiality=9),
     MetricRule("lois", "LOIs / MOUs", rx(r"\bLOIs?\b|letters?\s+of\s+(?:intent|interest|support|commitment)|\bMOUs?\b|memorand(?:um|a)\s+of\s+understanding"),
                count_nouns=r"(?:signed\s+|non-binding\s+|binding\s+)?(?:LOIs?|letters?\s+of\s+(?:intent|interest|support|commitment)|MOUs?)", materiality=7),
@@ -136,7 +140,7 @@ RULES: list[MetricRule] = [
     MetricRule("cac", "CAC", rx(r"\bCAC\b|customer\s+acquisition\s+costs?|cost\s+per\s+(?:acquisition|install|lead)|\bCPA\b"), demand_claim=False),
     MetricRule("ltv", "LTV", rx(r"\bLTV\b|lifetime\s+value|\bCLV\b"), demand_claim=False),
     MetricRule("pricing", "Pricing / ACV", rx(r"\bpric(?:e|es|ing|ed)\b|\bper\s+(?:seat|user|month|year|location|unit|license|site)\b|/\s?(?:mo|month|yr|year|seat|user)\b|\bsubscription\s+fees?\b|\bACV\b|\bASP\b"
-                                           r"|\baverage\s+(?:contract|deal|order|selling|revenue\s+per)\s*(?:value|size|price|customer|account|user)?\b|\bARPU\b|\bARPA\b"
+                                           r"|\baverage\s+(?:annual\s+|yearly\s+|monthly\s+)?(?:contract|deal|order|selling|revenue\s+per)\s*(?:value|size|price|customer|account|user)?\b|\bARPU\b|\bARPA\b"
                                            r"|\bpay(?:s|ing)?\s+(?:us\s+)?(?:approximately\s+|about\s+|around\s+|roughly\s+|~\s?)?\$\s?[\d.,]+\s?[kKmM]?\s+(?:per\s+|a\s+|/\s?)?(?:year|month|annually|monthly|yr|mo)\b"
                                            r"|\$\s?[\d.,]+\s?[kKmM]?\s+(?:per|a|each)\s+(?:year|month|customer|client|account|annually)\b"), demand_claim=False),
     MetricRule("channels", "Acquisition channels", rx(r"\bacquisition\s+channels?\b|\bdirect\s+sales\b|\binside\s+sales\b|\bself[- ]serve\b|\bproduct[- ]led\b|\breferrals?\b|\bpaid\s+(?:social|search|ads|acquisition)\b|\bSEO\b|\bchannel\s+partners?\b"), demand_claim=False),

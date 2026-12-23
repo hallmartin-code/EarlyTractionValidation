@@ -56,10 +56,11 @@ def test_forecast_blended_with_actuals():
     assert all(c.value != 4_800_000 for c in a.claims)  # the future year is never a claim
 
 
-def test_labeled_projection_is_only_verify():
+def test_labeled_projection_is_not_a_flag():
     a = analyze(("Revenue", ["Revenue by year"], [["Metric", "2024", "2025", "2027E"], ["Revenue", "$150K", "$600K", "$4.8M"]]))
-    assert issues(a, "Forecast blended with historical", IssueStatus.VERIFY)
+    assert issues(a, "Forecast blended with historical", IssueStatus.CLEAR)
     assert not issues(a, "Forecast blended with historical", IssueStatus.RED_FLAG)
+    assert not issues(a, "Forecast blended with historical", IssueStatus.VERIFY)
 
 
 def test_pre_revenue_contradiction():
