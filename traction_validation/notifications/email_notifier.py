@@ -130,6 +130,8 @@ def build_html(analysis: TractionAnalysis, source_filename: str) -> str:
 
     questions = "".join(f'<li style="margin:0 0 6px;font-size:12px;line-height:1.5;color:{INK};">{escape(q.question)}</li>'
                         for q in a.diligence_questions)
+    strengths = "".join(f'<li style="margin:0 0 6px;font-size:12px;line-height:1.5;color:{INK};">{escape(s)}</li>'
+                        for s in a.assessment.strengths) or f'<li style="font-size:12px;color:{MUTED};">None established by the deck.</li>'
     findings = "".join(f'<li style="margin:0 0 6px;font-size:12px;line-height:1.5;color:{INK};">{escape(f)}</li>'
                        for f in a.assessment.key_findings)
 
@@ -187,6 +189,8 @@ def build_html(analysis: TractionAnalysis, source_filename: str) -> str:
     <ol style="margin:0;padding-left:18px;">{claims}</ol>
     {_section("What the evidence shows")}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">{evidence}</table>
+    {_section("Strengths")}
+    <ul style="margin:0;padding-left:18px;">{strengths}</ul>
     {_section("Red flags / verification items")}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">{flags}</table>
     {_section("Investor questions")}
@@ -221,6 +225,7 @@ def build_text(analysis: TractionAnalysis, source_filename: str) -> str:
             lines.append(f"- \"{c.claim}\" (S{c.slide}) — L{c.evidence_level} {c.category_label}, {c.confidence.value} confidence")
     lines += ["", "WHAT THE EVIDENCE SHOWS"] + [f"- L{b.levels[0]} {b.label}: {b.summary}"
                                                 for b in a.assessment.evidence_shows if b.claim_ids or b.key == "paying"]
+    lines += ["", "STRENGTHS"] + ([f"- {s}" for s in a.assessment.strengths] or ["- None established by the deck"])
     lines += ["", "RED FLAGS / VERIFICATION ITEMS"]
     issues = [a.issue(i) for i in a.assessment.priority_issue_ids]
     lines += [f"- [{i.status.value}] {i.title} ({slide_ref(i.slides)})" for i in issues if i] or ["- None identified"]

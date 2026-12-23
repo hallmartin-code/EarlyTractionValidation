@@ -25,7 +25,7 @@ from xml.sax.saxutils import escape
 from pydantic import BaseModel, ValidationError
 
 from traction_validation.analysis import lexicon as lx
-from traction_validation.analysis.claims import ClaimExtraction, apply_level, build_claim, forecast_split, lexical_level_cap
+from traction_validation.analysis.claims import ClaimExtraction, apply_level, build_claim, forecast_split, is_context_only, lexical_level_cap
 from traction_validation.analysis.numbers import find_money, fmt_money
 from traction_validation.analysis.profile import BusinessModel
 from traction_validation.analysis.questions import claim_question
@@ -87,7 +87,7 @@ For each claim return:
 - evidence_level: 5 recognized/recurring revenue, paying customers, renewals, repeat purchases or expansion; 4 paid pilots, purchase orders, deposits, bookings or signed contracts awaiting revenue; 3 unpaid pilots, trials or usage by identifiable organizations; 2 LOIs, MOUs, partnerships, waitlists or qualified pipeline; 1 downloads, registrations, meetings, discussions, unqualified pipeline or other interest; 0 a claim whose support cannot be determined.
 - is_forecast: true for projections, targets, plans and future-dated figures. payment_status as stated in the deck. counterparties: organization names that appear in the quote. rationale: one short sentence.
 
-Classify by what the evidence proves, never by the label the deck uses: a logo or "customers include" is not a paying customer unless payment is stated; pipeline is not revenue; an LOI is not a contract; a pilot without stated payment is not paying; bookings are not recognized revenue; cumulative users are not active customers. Ignore market-size statistics, competitor facts and team biographies. Also return the company name, sector, funding stage and raise amount with the slide and quote where each is stated (null when not stated)."""
+Classify by what the evidence proves, never by the label the deck uses: a logo or "customers include" is not a paying customer unless payment is stated; pipeline is not revenue; an LOI is not a contract; a pilot without stated payment is not paying; bookings are not recognized revenue; cumulative users are not active customers. Ignore market-size statistics (TAM/SAM/SOM, even when written as "ARR" or revenue), competitor facts and team biographies. Milestones, targets, breakeven points and figures in forecast or estimate columns are forecasts (is_forecast true). Multi-period tables are read by the software; do not quote a table row as a single current figure. Copy figures exactly, including thousands separators ("$640,000", never "$640"). Also return the company name, sector, funding stage and raise amount with the slide and quote where each is stated (null when not stated)."""
 
 
 def _strict_schema(model: type[BaseModel]) -> dict[str, Any]:
@@ -264,6 +264,9 @@ def ground(output: LLMOutput, deck: DeckDocument, extraction: ClaimExtraction, p
                 money = find_money(quote)
                 extraction.forecasts.append(ForecastItem(slide=slide_number, excerpt=excerpt_of(quote), metric=proposal.metric,
                                                          value_text=fmt_money(money[0].value) if money else None))
+            continue
+        if is_context_only(quote, slide.title) or lx.SKIP_TITLE_RE.search(slide.title or ""):
+            result.rejected += 1  # market sizing ("SOM: $19M ARR"), competitor or team facts are not the company's traction
             continue
         in_notes = not any(_overlaps(quote, s) for s in [slide.title, *slide.statements])
         names = [n for n in proposal.counterparties if normalize_for_match(n) and normalize_for_match(n) in normalize_for_match(quote)]

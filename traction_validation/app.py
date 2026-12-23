@@ -141,6 +141,7 @@ def summarize(analysis: TractionAnalysis, report_id: str, base: str) -> dict:
         "conclusion_key": analysis.assessment.conclusion.name,
         "rationale": analysis.assessment.rationale,
         "bottom_line": analysis.assessment.bottom_line,
+        "strengths": analysis.assessment.strengths,
         "components": [{"name": c.name, "score": c.score, "max": c.max_score} for c in analysis.score.components],
         "claims": len(analysis.claims),
         "evidence_levels": {str(level): sum(1 for c in analysis.claims if c.evidence_level == level) for level in range(5, -1, -1)},

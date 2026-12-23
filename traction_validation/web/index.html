@@ -127,6 +127,10 @@
   .issue-title{ font-size:14px; line-height:1.5; }
   .issue-title small{ font-family:var(--mono); font-size:11px; color:var(--ink-500); margin-left:6px; }
   .questions{ margin:0; padding-left:20px; display:grid; gap:10px; font-size:14px; line-height:1.55; color:var(--ink-300); }
+  .strengths{ margin:0; padding:0; list-style:none; display:grid; gap:8px; font-size:14px; line-height:1.55; color:var(--ink-300); }
+  .strengths li{ position:relative; padding-left:22px; }
+  .strengths li::before{ content:"+"; position:absolute; left:4px; top:0; font-weight:700; color:var(--teal); }
+  .strengths li.none::before{ content:"–"; color:var(--ink-500); }
   .takeaway{ margin:0; padding:16px 18px; border-left:3px solid var(--amber); background:rgba(243,162,42,.06); border-radius:0 12px 12px 0; font-size:14px; line-height:1.65; }
   .actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
   .actions .cta{ width:auto; flex:1 1 220px; margin-top:0; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
@@ -205,6 +209,9 @@
       </div>
       <div class="classification"><span class="pill" id="result-class"></span><span id="result-stage"></span></div>
       <p class="rationale" id="result-rationale"></p>
+
+      <div class="section-title">Strengths</div>
+      <ul class="strengths" id="result-strengths"></ul>
 
       <div class="section-title">Red flags / verification items</div>
       <div id="result-issues"></div>
@@ -343,6 +350,10 @@
     var pill = $("result-class"); pill.className = "pill " + (data.conclusion_key || ""); pill.textContent = data.conclusion;
     $("result-stage").textContent = "Commercial stage: " + data.commercial_stage + " · " + data.claims + " claims classified";
     $("result-rationale").textContent = data.rationale || "";
+
+    var strengths = $("result-strengths"); strengths.textContent = "";
+    (data.strengths || []).forEach(function (s) { strengths.appendChild(el("li", null, s)); });
+    if (!strengths.childNodes.length) strengths.appendChild(el("li", "none", "None established by the deck."));
 
     var issues = $("result-issues"); issues.textContent = "";
     (data.issues || []).forEach(function (issue) {

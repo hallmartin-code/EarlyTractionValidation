@@ -123,13 +123,72 @@ def _kpi_merge(statements: list[str]) -> list[tuple[str, str]]:
     return out
 
 
+_PERIOD_WORDS = r"forecast|projected|projections?|estimated?|est\.?|budget(?:ed)?|plan|target|actuals?"
+_HEADER_PERIOD_RE = re.compile(rf"(?:FY\s?)?(?:19|20)\d{{2}}(?:\s?[EFP](?![A-Za-z])|\s+(?:{_PERIOD_WORDS})(?![A-Za-z]))?", re.I)
+_FORECAST_CELL_RE = re.compile(r"\b(?:forecast|projected|projection|estimated?|budget(?:ed)?|target|plan)\b", re.I)
+_PLACEHOLDER_RE = re.compile(r"\s*\b(?:not\s+(?:forecast|disclosed|available|applicable|reported)|n/a|tbd)(?![\w/]).*$", re.I)
+
+
 def _period_label(cell: str) -> tuple[str, bool] | None:
-    """A table/chart column header that denotes a period: 2025, FY24, Q3 2026, 2027E."""
+    """A table/chart column header that denotes a period: 2025, FY24, Q3 2026, 2027E, 2027 forecast."""
     text = cell.strip()
     match = re.fullmatch(r"(?:FY\s?)?'?((?:19|20)?\d{2})\s?([EFP])?|(Q[1-4]|H[12])\s?'?((?:19|20)?\d{2})\s?([EFP])?", text, re.I)
-    if not match:
-        return None
-    return text, bool(match.group(2) or match.group(5))
+    if match:
+        return text, bool(match.group(2) or match.group(5))
+    match = re.fullmatch(rf"(?:FY\s?)?(?:19|20)\d{{2}}\s+({_PERIOD_WORDS})", text, re.I)
+    if match:
+        return text, not match.group(1).lower().startswith("actual")
+    return None
+
+
+def _flattened_tables(statements: list[str]) -> tuple[list[list[list[str]]], set[int]]:
+    """Rebuild tables that PDF extraction flattened into lines (tables without ruling lines).
+
+    A header line of period labels ("Measure 2025 2026 2027 forecast 2028 forecast") followed by lines that start with a
+    row label and carry money values ("ARR $210,000 (Nov 30)", "$640,000 (Nov 30)", ...) is read back into rows, so each
+    value keeps its column's period and forecast columns stay forecasts. Returns (tables, indexes of consumed statements).
+    """
+    tables: list[list[list[str]]] = []
+    consumed: set[int] = set()
+    i = 0
+    while i < len(statements):
+        header = statements[i]
+        periods = list(_HEADER_PERIOD_RE.finditer(header))
+        if len(periods) < 2 or find_money(header) or _HEADER_PERIOD_RE.sub("", header[periods[0].start():]).strip(" |,"):
+            i += 1
+            continue
+        label = header[:periods[0].start()].strip(" :|-")
+        if len(label.split()) > 4:
+            i += 1
+            continue
+        columns = len(periods)
+        rows: list[list] = []
+        current: list | None = None
+        j = i + 1
+        while j < len(statements):
+            line = statements[j]
+            money = find_money(line)
+            if not money:
+                break
+            lead = line[:money[0].start].strip(" :|-,")
+            if lead and re.search(r"[A-Za-z]", lead) and len(lead) <= 40:
+                current = [lead, []]
+                rows.append(current)
+            elif current is None or len(current[1]) >= columns:
+                break
+            for k, amount in enumerate(money):
+                end = money[k + 1].start if k + 1 < len(money) else len(line)
+                current[1].append(_PLACEHOLDER_RE.sub("", line[amount.start:end]).strip())
+            j += 1
+        if rows and any(len(r[1]) >= 2 for r in rows):
+            grid = [[label or "Metric", *[p.group(0).strip() for p in periods]]]
+            grid += [[name, *(values[:columns] + [""] * (columns - len(values)))] for name, values in rows]
+            tables.append(grid)
+            consumed.update(range(i, j))
+            i = j
+        else:
+            i += 1
+    return tables, consumed
 
 
 def _year_of(label: str) -> int | None:
@@ -162,7 +221,7 @@ def _table_units(table: list[list[str]], slide: Slide, today: date, extraction: 
                 if not period or not cell.strip():
                     continue
                 year = _year_of(period[0])
-                forecast = period[1] or (year is not None and year > today.year)
+                forecast = period[1] or (year is not None and year > today.year) or bool(_FORECAST_CELL_RE.search(cell))
                 value = _series_value(cell)
                 if value is not None:
                     points.append(SeriesPoint(period=period[0], value=value, is_forecast=forecast, display=cell.strip()))
@@ -237,6 +296,10 @@ def _slide_units(slide: Slide, today: date, extraction: ClaimExtraction) -> list
     units: list[Unit] = []
     table_rows: set[str] = set()
     table_tokens: set[str] = set()
+    flattened, consumed = ([], set()) if slide.tables else _flattened_tables(slide.statements)
+    for table in flattened:
+        units.extend(_table_units(table, slide, today, extraction))
+    statements = [s for k, s in enumerate(slide.statements) if k not in consumed]
     for table in slide.tables:
         units.extend(_table_units(table, slide, today, extraction))
         for row in table:
@@ -246,13 +309,13 @@ def _slide_units(slide: Slide, today: date, extraction: ClaimExtraction) -> list
     # Name-list slides ("Our Customers" followed by names) and logo slides.
     list_metric = next((metric for pattern, metric in _LIST_TITLE_RULES if pattern.search(slide.title or "")), None)
     if list_metric and not lx.SKIP_TITLE_RE.search(slide.title):
-        names = [s for s in slide.statements if _looks_like_name(s)]
-        if len(names) >= 2 and len(names) >= 0.5 * len(slide.statements):
+        names = [s for s in statements if _looks_like_name(s)]
+        if len(names) >= 2 and len(names) >= 0.5 * len(statements):
             units.append(Unit(text=f"{slide.title}: {', '.join(names)}", slide=slide, origin="name_list", names=names))
         elif (slide.image_only or (slide.image_count >= 3 and slide.char_count < 160)) and list_metric in {"logos", "partnerships", "pilots"}:
             units.append(Unit(text=slide.title, slide=slide, origin="image_slide"))
 
-    for statement, origin in _kpi_merge(slide.statements):
+    for statement, origin in _kpi_merge(statements):
         norm = normalize_for_match(statement)
         if norm in table_rows:
             continue
@@ -308,21 +371,36 @@ def forecast_split(text: str, title: str, today: date) -> tuple[str | None, str 
         return None, text
     if lx.FORECAST_TITLE_RE.search(title or "") and not achieved and not past:
         return None, text
+    # A slide titled only with future dates ("Milestones: $1.4M ARR in 2027, Series A in 2028") is a plan.
+    title_years = years_in(title or "")
+    if title_years and all(y > today.year or (est and y >= today.year) for y, est in title_years) and not achieved and not past:
+        return None, text
     return text, None
 
 
-def _relationship_signal(text: str) -> bool:
-    return bool(lx.PAYMENT_RE.search(text) or any(R[k].pattern.search(text) for k in
-                                                    ("paid_pilots", "contracts", "lois", "pilots", "paying_customers", "logos", "purchase_orders")))
+def _relationship_signal(text: str, revenue_words: bool = True) -> bool:
+    """Commercial-relationship wording. With revenue_words=False, bare metric names (ARR, revenue) do not count:
+    market sizing is routinely written in revenue terms ("SOM: $19M ARR")."""
+    if revenue_words and lx.PAYMENT_RE.search(text):
+        return True
+    if not revenue_words and re.search(r"\b(?:paying|paid|invoiced|billed|sold|purchased|renew\w*)\b", text, re.I) \
+            and not R["paid_pilots"].pattern.search(text):
+        return True
+    return any(R[k].pattern.search(text) for k in ("paid_pilots", "contracts", "lois", "pilots", "paying_customers", "logos", "purchase_orders"))
 
 
-def _is_context_only(text: str, title: str) -> bool:
+def is_context_only(text: str, title: str) -> bool:
     """Market sizing, problem statements and competitor facts are not the company's traction."""
     first_person = lx.FIRST_PERSON_RE.search(text)
-    if lx.MARKET_RE.search(text) and not first_person and not _relationship_signal(text):
+    if first_person:
+        return False
+    market_title = bool(lx.MARKET_SIZING_RE.search(title or "") or re.search(r"(?<!to-)(?<!to\s)\bmarkets?\b", title or "", re.I))
+    sizing = bool(lx.MARKET_SIZING_RE.search(text)) or (market_title and not lx.TRACTION_TITLE_RE.search(title or ""))
+    if sizing and not _relationship_signal(text, revenue_words=False):
+        return True  # "SOM: $19M ARR" on a market slide is a market estimate, not the company's ARR
+    if lx.MARKET_RE.search(text) and not _relationship_signal(text):
         return True
-    if lx.MARKET_TITLE_RE.search(title or "") and not lx.TRACTION_TITLE_RE.search(title or "") and not first_person \
-            and not _relationship_signal(text):
+    if lx.MARKET_TITLE_RE.search(title or "") and not lx.TRACTION_TITLE_RE.search(title or "") and not _relationship_signal(text):
         return True
     return False
 
@@ -376,7 +454,7 @@ def _value_for(metric: str, text: str, anchor: re.Match[str]) -> tuple[str | Non
             return fmt_money(money_pick.value), money_pick.value, "usd", money_value, count_value, money_pick.currency_assumed
     if count:
         return fmt_count(count.value), count.value, "count", money_value, count_value, False
-    if money_pick and metric in {"units_sold", "customers", "paying_customers"}:
+    if money_pick and metric in {"units_sold", "paying_customers"}:  # a dollar figure is never a customer count
         return fmt_money(money_pick.value), money_pick.value, "usd", money_value, count_value, money_pick.currency_assumed
     return None, None, None, money_value, count_value, False
 
@@ -771,7 +849,7 @@ def extract_claims(deck: DeckDocument, model: BusinessModel, today: date) -> Cla
                     money = find_money(forward)
                     extraction.forecasts.append(ForecastItem(slide=slide.number, excerpt=excerpt_of(forward),
                                                              metric=detected_forward[0], value_text=fmt_money(money[0].value) if money else None))
-            if not current or _is_context_only(current, title):
+            if not current or is_context_only(current, title):
                 continue
             detected = _detect_metrics(current)
             if unit.origin in {"name_list", "image_slide"}:

@@ -13,10 +13,14 @@ from dataclasses import dataclass
 _SCALE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "mm": 1e6, "mn": 1e6, "million": 1e6, "b": 1e9, "bn": 1e9,
           "billion": 1e9}
 _NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+# Money amounts may also group thousands with spaces ("$640 000", including thin/no-break spaces after clean_text).
+_MONEY_NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?: \d{3})+(?![\d,])|\d+(?:\.\d+)?"
 _SUFFIX = r"(?:k|thousand|mm|mn|million|m|bn|billion|b)"
-
+# The number must be complete: never stop inside "640,000" (which would read it as $640) when a word follows without
+# a space ("$640,000ARR"). A scale suffix counts only when it is not the start of a lowercase word ("$5 more", "$3 by").
 MONEY_RE = re.compile(
-    rf"(?P<cur>US\$|USD\s?|CA\$|A\$|\$|€|£|EUR\s?|GBP\s?)\s?(?P<num>{_NUM})\s?(?P<suffix>{_SUFFIX})?(?![\w%])",
+    rf"(?P<cur>US\$|USD\s?|CA\$|A\$|\$|€|£|EUR\s?|GBP\s?)\s?(?P<num>{_MONEY_NUM})(?![\d]|[.,]\d)"
+    rf"(?:\s?(?P<suffix>{_SUFFIX})(?-i:(?![a-z])))?(?!\s?%)",
     re.IGNORECASE)
 _BARE_MONEY_RE = re.compile(
     rf"(?<![\w$.,])(?P<num>{_NUM})\s?(?P<suffix>k|mm|mn|m|bn|b|million|billion)\+?\s+"
@@ -63,7 +67,7 @@ class Number:
 
 
 def _to_float(num: str, suffix: str | None) -> float:
-    value = float(num.replace(",", ""))
+    value = float(num.replace(",", "").replace(" ", ""))
     if suffix:
         value *= _SCALE.get(suffix.lower(), 1.0)
     return value

@@ -54,6 +54,10 @@ def _analyze(args: argparse.Namespace) -> int:
         print("\n  Consistency:")
         for i in a.consistency_issues:
             print(f"    {i.status.value:<9} {i.check:<38} {i.title}")
+    if a.assessment.strengths:
+        print("\n  Strengths:")
+        for s in a.assessment.strengths:
+            print(f"    + {s}")
     print("\n  Investor questions:")
     for q in a.diligence_questions:
         print(f"    {q.rank}. {q.question}")
